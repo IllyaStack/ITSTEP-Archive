@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Homework-Check</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HomeworkChekingAsATecher.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3 fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand smooth-zoom" asp-area="" asp-controller="Home" asp-action="Index">Homework-Check</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        @if (User.IsInRole("Student")) 
+                        {
+                            <li class="nav-item smooth-zoom">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Homework" asp-action="Index">Домашні Завдання</a>
+                            </li>
+                            <li class="nav-item smooth-zoom">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Teachers" asp-action="Index">Вчителя</a>
+                            </li>
+                            <li class="nav-item smooth-zoom">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Contacts">Контакти</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item smooth-zoom">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Головна Сторінка</a>
+                            </li>
+                            <li class="nav-item smooth-zoom">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Політика Конфіденційності</a>
+                            </li>
+                            <li class="nav-item smooth-zoom">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">Предмети</a>
+                            </li>
+                            @if (User.Identity!.IsAuthenticated)
+                            {
+                                <li class="nav-item smooth-zoom">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Homework" asp-action="Index">Домашні Завдання</a>
+                                </li>
+                                @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                                {
+                                    <li class="nav-item smooth-zoom">
+                                        <a class="nav-link text-dark" asp-area="" asp-controller="Students" asp-action="Index">Студенти</a>
+                                    </li>
+                                }   
+                                @if (!User.IsInRole("Teacher"))
+                                {
+                                    <li class="nav-item smooth-zoom">
+                                        <a class="nav-link text-dark" asp-area="" asp-controller="Teachers" asp-action="Index">Вчителя</a>
+                                    </li>
+                                }
+                            }
+                            <li class="nav-item smooth-zoom">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Contacts">Контакти</a>
+                            </li>
+                            <li class="nav-item smooth-zoom">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="About">Про Сайт</a>
+                            </li>
+                            @if (User.IsInRole("Admin")){
+                                <li class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" id="navbarDropdown" data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                        Адмінка
+                                    </a>
+                                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                        <li class=" smooth-zoom">
+                                            <a class="dropdown-item" asp-controller="Roles" asp-action="Index">Ролі</a>
+                                        </li>
+                                        <li class=" smooth-zoom">
+                                            <a class="dropdown-item" asp-controller="Roles" asp-action="UsersList">Користувачі</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            }
+                        }
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container smooth-zoom">
+            &copy; 2025 - Homework-Check - <a asp-area="" asp-controller="Home" asp-action="Privacy">Політика Конфіденційності  </a>
+            @if (User.IsInRole("Admin"))
+            {
+                <p style="font-weight:bold">ADMIN</p>
+            }
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+<style>
+    body {
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+</style>

@@ -1,0 +1,122 @@
+﻿@model IEnumerable<KarocheRozetka.Models.Product>
+
+@{
+    ViewData["Title"] = "Розетки";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-9 ">
+        <h1>@ViewData["Title"]</h1>
+    </div>
+    <div class="col-md-3" style="text-align:right">
+        <span id="count" style="color: green; font-weight: bold">0</span> /
+        <span id="total" style="color: red; font-weight: bold">0.0 €</span>
+        &nbsp;&nbsp;&nbsp;
+        <a asp-controller="CartItems" asp-action="Index" title="Перейти до кошика">
+            <img src="~/img/053-cart-launching-800x600.png" alt="..." width="32"/></a>
+    </div>
+</div>
+
+
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-light">Виставити нову розетку</a>
+</p>
+
+<div class="row">
+    <div class="col-md-9" style="padding: 0px 20px">
+        <div id="gallery" class="row">
+            @foreach(var item in Model)
+            {
+                <div class="col-md-3"> 
+                    <div class="card" style="width: 100%; margin-bottom:10px">
+                        <img src="~/@item.Image" class="card-img-top" alt="..." style="height:140px"/>
+                        <div class="card-body" style="text-align: center">
+                            <input type="hidden" class="productId" value="@item.Id"/>
+                            <h5 class="card-title">@item.Name</h5>
+                            <h6>@item.Category!.CategoryName</h6>
+                            <h4>@item.Price €</h4>
+                            @if(User.Identity!.IsAuthenticated){
+                                <button class="addToCart btn btn-outline-success mt-1">До кошика</button>
+                            }
+                            <div style="margin-top: 15px; font-size:0.9em">
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning mt-1">Редагувати</a>
+                                }
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary mt-1">Детально</a>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger mt-1">Видалити</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-md-3" style="padding: 15px; border: 1px solid silver">
+        <h5 style="text-align:center">Фільтри виборки</h5>
+        <hr />
+        <form method="get">
+            <div class="form-group">
+                <label class="control-label">Категорія:</label>
+                <select name="categoryId" class="form-control"></select>
+            </div>
+            <div class="form-group">
+                <label class="control-label">Виробник:</label>
+                <select name="producerId" class="form-control"></select>
+            </div>
+            <p style="margin-top:30px;text-align:center">
+                <input type="submit" value="Фільтрувати" class="btn btn-outline-info" width="120"/>
+            </p>
+        </form>
+    </div>
+</div>
+
+@section scripts
+{
+    <script>
+        $(document).ready(() => {
+            // 1
+            console.log('Products -> Start');
+
+            // 2
+            $('.addToCart').click((event) => {
+                console.log('AddButton -> Click');
+                const _productId = parseInt($(event.target).parent().find('.productId').val());
+                console.log('ProductId -> ', _productId)
+                // ->
+                $.ajax({
+                    type: 'POST',
+                    url: '/CartItems/AddProductToCart',
+                    data: { _productId: _productId },
+                    dataType: 'json',
+                    success: function(response){
+                        console.log('AJAX works fine!');
+                        console.log(response);
+                        // ->
+                        $('#count').text(response.count);
+                        $('#total').text(response.total);
+                        alert('Товар був доданий');
+                    }
+                });
+            });
+            
+            // 3
+            $.ajax({
+                type: 'POST',
+                url: '/CartItems/GetCartStatInfo',
+                data: {},
+                dataType: 'json',
+                success: function(response){
+                    $('#count').text(response.count);
+                    $('#total').text(response.total);
+                }
+            });
+
+        });
+    </script>
+}

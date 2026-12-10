@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Призначити студентів";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="smooth-zoom">Призначити студентів для: @ViewBag.HomeworkName</h2>
+
+<form asp-action="AssignStudents" method="post">
+    <input type="hidden" name="id" value="@ViewBag.HomeworkId" />
+
+    <div class="form-group">
+        <label class="smooth-zoom">Оберіть студентів:</label>
+        <select name="selectedStudentIds" multiple class="form-control" size="10">
+            @foreach (var student in (MultiSelectList)ViewBag.Students)
+            {
+                <option value="@student.Value" selected="@student.Selected" class="smooth-zoom">@student.Text</option>
+            }
+        </select>
+    </div>
+
+    <div class="mt-3">
+    <button type="submit" class="btn btn-outline-success px-3 smooth-zoom">Зберегти</button>
+    <a asp-action="Index" class="btn btn-outline-secondary smooth-unzoom">Назад до списку</a>
+    </div>
+</form>
+
+<style>
+    .smooth-zoom {
+        transition: transform 0.4s ease;
+    }
+
+        .smooth-zoom:hover {
+            transform: scale(1.1);
+        }
+
+    .smooth-unzoom {
+        transition: transform 0.4s ease;
+    }
+
+        .smooth-unzoom:hover {
+            transform: scale(0.9);
+        }
+</style>

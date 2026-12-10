@@ -1,0 +1,60 @@
+﻿@model RainTrails.Models.Train
+
+@{
+    ViewData["Title"] = "Редагування Потягу";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h4>Train</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Number" class="control-label"></label>
+                <input asp-for="Number" class="form-control" type="number" />
+                <span asp-validation-for="Number" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FirstStation" class="control-label"></label>
+                <input asp-for="FirstStation" class="form-control" />
+                <span asp-validation-for="FirstStation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LastStation" class="control-label"></label>
+                <input asp-for="LastStation" class="form-control" />
+                <span asp-validation-for="LastStation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WhenGoes" class="control-label"></label>
+                <input asp-for="WhenGoes" class="form-control" />
+                <span asp-validation-for="WhenGoes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WhenComes" class="control-label"></label>
+                <input asp-for="WhenComes" class="form-control" />
+                <span asp-validation-for="WhenComes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Зберегти" class="btn btn-warning mt-1" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a class="btn btn-light mt-1" asp-action="Index">Назад До Списку</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

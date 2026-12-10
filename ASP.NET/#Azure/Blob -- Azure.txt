@@ -1,0 +1,120 @@
+Blob -- Azure 
+
+1 -- підключення необхідних пакетів: 
+Azure.Storage.Blobs
+Microsoft.Extensions.Azure
+
+2 -- Вставити ConnectionString до Storage Account наприклад ось так: 
+"AzureStorage": {
+    "ConnectionString": ""
+}
+
+3 -- Вставити так само назву контейнера в тому ж appsettings.json ось таким чином:
+"AzureStorage": {
+    "ConnectionString": "",
+    "ContainerName": ""
+}
+
+для кожного нового контейнера окремо вставляти нове ім'я.
+
+4 -- В файлі "Progran.cs" підключити nuget пакети
+
+using Azure.Storage.Blobs;
+using Microsoft.Extensions.Azure;
+
+так само після рядка: builder.Services.AddControllersWithViews();
+визначаємо connectionString, в нашому випадку таким чином: 
+
+//** 1. Add Service - Azure Blob Storage
+builder.Services.AddAzureClients(clientBuilder => {
+    clientBuilder.AddBlobServiceClient(
+        builder.Configuration.GetConnectionString("AzuteStorageConnectionString"));
+});
+
+далі додаємо параметер до Azure Blob Storage ось таким чином: 
+
+//** 2. Add Parameters to Azure Blob Storage 
+builder.Services.AddSingleton(x =>
+{
+    var connectionString = builder.Configuration["AzureStorage:ConnectionString"];
+    var containerName = builder.Configuration["AzureStorage:ContainerName"];
+    var blobServiceClient = new BlobServiceClient(connectionString);
+    var blobContainerClient = blobServiceClient.GetBlobContainerClient(containerName);
+    blobContainerClient.CreateIfNotExists();
+    return blobContainerClient;
+});
+
+5 -- Створюємо модель для файлу, приклад готової MVP моделі для відео файлу для прикладу: 
+
+namespace Youtube_1._0.Models
+{
+    public class Video
+    {
+        public string? Title { get; set; }
+        public string? Description { get; set; }
+        public string? Url { get; set; }
+    }
+}
+
+
+6 -- Створюємо контролер, приклад готового контролеру MVP моделі для відео файлу: 
+
+using Microsoft.AspNetCore.Mvc;
+using Azure.Storage.Blobs;
+using Youtube_1._0.Models;
+
+namespace Youtube_1._0.Controllers
+{
+    public class VideosController : Controller
+    {
+        private readonly BlobContainerClient? _blobContainerClient;
+
+        public VideosController(BlobContainerClient blobContainerClient)
+        {
+            _blobContainerClient = blobContainerClient;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var videos = new List<Video>();
+            await foreach (var blobItem in _blobContainerClient!.GetBlobsAsync())
+            {
+                var blobClient = _blobContainerClient.GetBlobClient(blobItem.Name);
+                videos.Add(new Video()
+                {
+                    Title = Path.GetFileNameWithoutExtension(blobItem.Name),
+                    Url = blobClient.Uri.AbsoluteUri
+                });
+            }
+            return View(videos);
+        }
+
+        [HttpGet]
+        public IActionResult Upload()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Upload(IFormFile videoFile, string title)
+        {
+            if (videoFile == null || videoFile.Length == 0)
+            {
+                return BadRequest("File was not found");
+            }
+            var blobClient = _blobContainerClient?.GetBlobClient(videoFile.FileName);
+            await blobClient!.UploadAsync(videoFile.OpenReadStream(), true);
+
+            return RedirectToAction("Index");
+        }
+
+        public IActionResult Watch(string url)
+        {
+            var video = new Video() { Url = url };
+            return View(video);
+        }
+    }
+}
+
+
+7 -- зробити View

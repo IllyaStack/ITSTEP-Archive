@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    <script>
+        // Взаємодія з користувачем
+        // 1. Виведення - функція alert()
+        // 2. Виведення з підтвердженням - функція confirm()
+        //      повертає true, якщо вибрано OK
+        // 3. Вікно з вводом даних з клавіатури - функція prompt()
+        //     Якщо вибрано OK, то повертається рядок string з
+        //     вибраним значенням. Якщо вибрано Cancel, то повертається null.
+
+        // Обчислення площі круга на основі радіусу
+
+        var r = +prompt("Enter radius of circle: ");
+
+        if (r != null) {
+            var arrea = Math.PI * Math.pow(r, 2);
+
+            // результат з точністю два знака після коми
+            alert('Area of circle: ' + arrea.toFixed(2));
+        } else
+            alert('Area is undefined.');
+
+    </script>
+</body>
+</html>

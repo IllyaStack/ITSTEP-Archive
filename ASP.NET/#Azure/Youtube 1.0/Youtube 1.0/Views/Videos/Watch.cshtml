@@ -1,0 +1,22 @@
+﻿@model Youtube_1._0.Models.Video
+
+@{
+    ViewData["Title"] = "Watch Page";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h3>
+    @Html.DisplayFor(model => model.Title)
+</h3>
+
+<video controls="controls" style="width:100%;">
+  <source src="@Model.Url"  type="video/mp4" />
+  Your browser doesn't support tag video
+</video>
+
+<p>
+    <a class="btn btn-outline-light" asp-action="Index">
+        Back to the list
+    </a>
+</p>

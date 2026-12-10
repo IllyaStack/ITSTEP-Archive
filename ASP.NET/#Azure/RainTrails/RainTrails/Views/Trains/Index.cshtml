@@ -1,0 +1,66 @@
+﻿@model IEnumerable<RainTrails.Models.Train>
+
+@{
+    ViewData["Title"] = "Потяги";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a class="btn btn-success" asp-action="Create">Додати Новий Потяг</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Number)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FirstStation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastStation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.WhenGoes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.WhenComes)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Number)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FirstStation)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastStation)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.WhenGoes)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.WhenComes)
+            </td>
+            <td>
+                    <a class="btn btn-warning" asp-action="Edit" asp-route-id="@item.Id">Редагувати</a>
+                    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Видалити</a>
+                    <a class="btn btn-success" asp-controller="Tickets" asp-action="Index">Білети</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

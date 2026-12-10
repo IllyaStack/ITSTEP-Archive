@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Storage - Навчальна презентація</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            color: #0078d4;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .navigation {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 120px;
+            z-index: 99;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: #0078d4;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            background: rgba(0, 120, 212, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            background: #0078d4;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 120, 212, 0.3);
+        }
+
+        .content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .slide {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            margin: 2rem 0;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .slide:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .slide h2 {
+            color: #0078d4;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            border-bottom: 3px solid #0078d4;
+            padding-bottom: 1rem;
+        }
+
+        .slide h3 {
+            color: #333;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem 0;
+            font-weight: 500;
+        }
+
+        .slide h4 {
+            color: #555;
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem 0;
+            font-weight: 500;
+        }
+
+        .slide p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        .slide ul, .slide ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        .slide li {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+        }
+
+        .highlight-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.3);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(240, 147, 251, 0.4);
+        }
+
+        .feature-card h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s ease;
+        }
+
+        tr:hover td {
+            background: #f8f9ff;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 2rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            margin: 2rem 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border-left: 4px solid #0078d4;
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        .storage-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .storage-type {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+        }
+
+        .storage-type:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.4);
+        }
+
+        .storage-type h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .architecture-diagram {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 8px 25px rgba(168, 237, 234, 0.3);
+        }
+
+        .security-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .security-feature {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(250, 112, 154, 0.3);
+        }
+
+        .security-feature:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(250, 112, 154, 0.4);
+        }
+
+        .security-feature h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer h2 {
+            color: #0078d4;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .resource-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .resource-card h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .slide {
+                padding: 2rem 1rem;
+                margin: 1rem 0;
+            }
+
+            .slide h2 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 1rem;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <header class="header">
+            <h1>Azure Storage</h1>
+            <p class="subtitle">Навчальна презентація для студентів комп'ютерного вишу</p>
+        </header>
+
+        <nav class="navigation">
+            <div class="nav-links">
+                <a href="#slide1">Вступ</a>
+                <a href="#slide2">Типи Storage</a>
+                <a href="#slide3">Blob Storage</a>
+                <a href="#slide4">Azure Files</a>
+                <a href="#slide5">Queue Storage</a>
+                <a href="#slide6">Table Storage</a>
+                <a href="#slide7">Безпека</a>
+                <a href="#slide8">Реплікація</a>
+                <a href="#slide9">Управління</a>
+                <a href="#slide10">Приклади</a>
+                <a href="#slide11">Висновки</a>
+            </div>
+        </nav>
+
+        <main class="content">
+            <!-- Slide 1: Вступ -->
+            <section id="slide1" class="slide fade-in">
+                <h2>1. Вступ до Azure Storage</h2>
+                
+                <div class="highlight-box">
+                    <h3>Що таке Azure Storage?</h3>
+                    <p>Azure Storage - це хмарний сервіс зберігання даних від Microsoft, що надає високодоступне, безпечне, довговічне та масштабоване сховище для різних типів даних.</p>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>🚀 Масштабованість</h4>
+                        <p>Автоматичне масштабування залежно від потреб</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔒 Висока доступність</h4>
+                        <p>99.9% - 99.99% SLA залежно від типу реплікації</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🛡️ Безпека</h4>
+                        <p>Шифрування, контроль доступу, аудит</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💰 Економічність</h4>
+                        <p>Оплата лише за використані ресурси</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🌍 Глобальність</h4>
+                        <p>Доступ з будь-якої точки світу</p>
+                    </div>
+                </div>
+
+                <h3>Storage Account</h3>
+                <p>Storage Account - це контейнер верхнього рівня, який містить всі об'єкти Azure Storage:</p>
+                <ul>
+                    <li>Унікальне ім'я в Azure</li>
+                    <li>Визначає місце розташування даних</li>
+                    <li>Налаштування реплікації та продуктивності</li>
+                    <li>Контроль доступу та безпеки</li>
+                </ul>
+            </section>
+
+            <!-- Slide 2: Типи Azure Storage -->
+            <section id="slide2" class="slide fade-in">
+                <h2>2. Типи Azure Storage</h2>
+                
+                <div class="storage-types">
+                    <div class="storage-type">
+                        <h4>📁 Blob Storage</h4>
+                        <p>Для неструктурованих даних</p>
+                    </div>
+                    <div class="storage-type">
+                        <h4>📂 Azure Files</h4>
+                        <p>Керовані файлові ресурси</p>
+                    </div>
+                    <div class="storage-type">
+                        <h4>📨 Queue Storage</h4>
+                        <p>Для повідомлень між компонентами</p>
+                    </div>
+                    <div class="storage-type">
+                        <h4>📊 Table Storage</h4>
+                        <p>NoSQL сховище ключ-значення</p>
+                    </div>
+                </div>
+
+                <h3>Типи Storage Account</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Тип</th>
+                                <th>Підтримувані сервіси</th>
+                                <th>Рекомендоване використання</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Standard General-purpose v2</td>
+                                <td>Blob, File, Queue, Table</td>
+                                <td>Більшість сценаріїв</td>
+                            </tr>
+                            <tr>
+                                <td>Premium Block Blobs</td>
+                                <td>Тільки Blob Storage</td>
+                                <td>Високопродуктивні сценарії</td>
+                            </tr>
+                            <tr>
+                                <td>Premium File Shares</td>
+                                <td>Тільки Azure Files</td>
+                                <td>Високопродуктивні файлові ресурси</td>
+                            </tr>
+                            <tr>
+                                <td>Premium Page Blobs</td>
+                                <td>Тільки Page Blobs</td>
+                                <td>Віртуальні диски VMs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Slide 3: Azure Blob Storage -->
+            <section id="slide3" class="slide fade-in">
+                <h2>3. Azure Blob Storage</h2>
+                
+                <h3>Огляд</h3>
+                <p>Blob Storage призначений для зберігання великих обсягів неструктурованих даних:</p>
+                <ul>
+                    <li>Текстові та бінарні дані</li>
+                    <li>Документи, зображення, відео</li>
+                    <li>Резервні копії</li>
+                    <li>Логи та аналітичні дані</li>
+                </ul>
+
+                <h3>Типи Blob</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>Block Blobs</h4>
+                        <p>До 190.7 TB<br>Текст та бінарні дані<br>Послідовне читання/запис</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Page Blobs</h4>
+                        <p>До 8 TB<br>Часті операції читання/запису<br>Віртуальні диски для Azure VMs</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Append Blobs</h4>
+                        <p>До 195 GB<br>Тільки додавання даних<br>Логування, аудит</p>
+                    </div>
+                </div>
+
+                <h3>Рівні доступу (Access Tiers)</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Рівень</th>
+                                <th>Використання</th>
+                                <th>Вартість зберігання</th>
+                                <th>Вартість доступу</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Hot</td>
+                                <td>Часто використовувані дані</td>
+                                <td>Найдорожче</td>
+                                <td>Найдешевше</td>
+                            </tr>
+                            <tr>
+                                <td>Cool</td>
+                                <td>Рідко використовувані дані (30 днів мінімум)</td>
+                                <td>Середнє</td>
+                                <td>Середнє</td>
+                            </tr>
+                            <tr>
+                                <td>Archive</td>
+                                <td>Рідко використовувані дані (180 днів мінімум)</td>
+                                <td>Найдешевше</td>
+                                <td>Найдорожче</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="architecture-diagram">
+                    <h4>Структура організації</h4>
+                    <div class="code-block">
+                        <pre>Storage Account
+└── Container
+    ├── Blob 1
+    ├── Blob 2
+    └── Virtual Directory/
+        └── Blob 3</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Azure Files -->
+            <section id="slide4" class="slide fade-in">
+                <h2>4. Azure Files</h2>
+                
+                <div class="highlight-box">
+                    <h3>Огляд</h3>
+                    <p>Azure Files надає повністю керовані файлові ресурси в хмарі, доступні через протокол SMB (Server Message Block).</p>
+                </div>
+
+                <h3>Ключові функції</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>👥 Спільний доступ</h4>
+                        <p>Одночасний доступ з кількох VMs</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔌 Стандартні протоколи</h4>
+                        <p>SMB 2.1, SMB 3.0, REST API</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>⚙️ Повна керованість</h4>
+                        <p>Без необхідності управляти файловими серверами</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💾 Резервне копіювання</h4>
+                        <p>Вбудовані можливості бекапу</p>
+                    </div>
+                </div>
+
+                <h3>Сценарії використання</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Сценарій</th>
+                                <th>Опис</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Заміна файлових серверів</td>
+                                <td>Міграція з on-premises файлових серверів, спільний доступ до файлів між застосунками</td>
+                            </tr>
+                            <tr>
+                                <td>Конфігураційні файли</td>
+                                <td>Зберігання налаштувань застосунків, спільні бібліотеки та інструменти</td>
+                            </tr>
+                            <tr>
+                                <td>Розробка та тестування</td>
+                                <td>Спільне середовище розробки, тестові дані</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Продуктивність</h3>
+                <ul>
+                    <li><strong>Standard:</strong> До 1,000 IOPS на файловий ресурс</li>
+                    <li><strong>Premium:</strong> До 100,000 IOPS на файловий ресурс</li>
+                </ul>
+            </section>
+
+            <!-- Slide 5: Queue Storage -->
+            <section id="slide5" class="slide fade-in">
+                <h2>5. Azure Queue Storage</h2>
+                
+                <div class="highlight-box">
+                    <h3>Огляд</h3>
+                    <p>Queue Storage забезпечує надійне зберігання повідомлень для асинхронної комунікації між компонентами застосунків.</p>
+                </div>
+
+                <h3>Ключові концепції</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>📋 Queue</h4>
+                        <p>Контейнер для повідомлень</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📝 Message</h4>
+                        <p>Дані розміром до 64 KB</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>⏰ TTL</h4>
+                        <p>Час життя повідомлення (до 7 днів)</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>👁️ Visibility timeout</h4>
+                        <p>Час невидимості після отримання</p>
+                    </div>
+                </div>
+
+                <h3>Паттерни використання</h3>
+                <ul>
+                    <li><strong>Decoupling:</strong> Розділення компонентів системи</li>
+                    <li><strong>Load leveling:</strong> Згладжування навантаження</li>
+                    <li><strong>Asynchronous processing:</strong> Асинхронна обробка завдань</li>
+                </ul>
+
+                <div class="architecture-diagram">
+                    <h4>Приклад роботи з чергами</h4>
+                    <div class="code-block">
+                        <pre>Producer → [Queue] → Consumer
+    ↓         ↓         ↓
+  Додає    Зберігає   Обробляє
+повідомлення повідомлення повідомлення</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Table Storage -->
+            <section id="slide6" class="slide fade-in">
+                <h2>6. Azure Table Storage</h2>
+                
+                <div class="highlight-box">
+                    <h3>Огляд</h3>
+                    <p>Table Storage - це NoSQL сховище ключ-значення для швидкої розробки з використанням великих обсягів структурованих даних.</p>
+                </div>
+
+                <h3>Ключові концепції</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>📊 Table</h4>
+                        <p>Колекція сутностей</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📄 Entity</h4>
+                        <p>Запис у таблиці (до 1 MB)</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔑 Partition Key</h4>
+                        <p>Розподіл даних для масштабування</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🏷️ Row Key</h4>
+                        <p>Унікальний ідентифікатор у межах партиції</p>
+                    </div>
+                </div>
+
+                <h3>Структура Entity</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>PartitionKey</td>
+                                <td>String</td>
+                                <td>Ключ партиції</td>
+                            </tr>
+                            <tr>
+                                <td>RowKey</td>
+                                <td>String</td>
+                                <td>Ключ рядка</td>
+                            </tr>
+                            <tr>
+                                <td>Timestamp</td>
+                                <td>DateTime</td>
+                                <td>Час останньої зміни</td>
+                            </tr>
+                            <tr>
+                                <td>Custom Properties</td>
+                                <td>Various</td>
+                                <td>До 252 власних властивостей</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Сценарії використання</h3>
+                <ul>
+                    <li>Каталоги користувачів</li>
+                    <li>Метадані пристроїв</li>
+                    <li>Конфігураційні дані</li>
+                    <li>Логи та телеметрія</li>
+                </ul>
+            </section>
+
+            <!-- Slide 7: Безпека -->
+            <section id="slide7" class="slide fade-in">
+                <h2>7. Безпека та контроль доступу</h2>
+                
+                <h3>Методи аутентифікації</h3>
+                <div class="security-features">
+                    <div class="security-feature">
+                        <h4>🔐 Account Keys</h4>
+                        <p>Первинний та вторинний ключі<br>Повний доступ до Storage Account</p>
+                    </div>
+                    <div class="security-feature">
+                        <h4>🎫 Shared Access Signatures (SAS)</h4>
+                        <p>Обмежений доступ за часом та правами<br>Типи: Account SAS, Service SAS, User Delegation SAS</p>
+                    </div>
+                    <div class="security-feature">
+                        <h4>🏢 Azure Active Directory</h4>
+                        <p>Інтеграція з корпоративним каталогом<br>Role-Based Access Control (RBAC)</p>
+                    </div>
+                </div>
+
+                <h3>Шифрування</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>🔒 At Rest</h4>
+                        <p>Автоматичне шифрування AES-256</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🚚 In Transit</h4>
+                        <p>HTTPS/TLS для всіх операцій</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💻 Client-side</h4>
+                        <p>Шифрування до відправки в Azure</p>
+                    </div>
+                </div>
+
+                <h3>Network Security</h3>
+                <ul>
+                    <li><strong>Firewall Rules:</strong> Обмеження за IP-адресами</li>
+                    <li><strong>Virtual Network Endpoints:</strong> Приватний доступ з VNet</li>
+                    <li><strong>Private Endpoints:</strong> Приватні IP-адреси для Storage Account</li>
+                </ul>
+            </section>
+
+            <!-- Slide 8: Реплікація -->
+            <section id="slide8" class="slide fade-in">
+                <h2>8. Реплікація та надійність</h2>
+                
+                <h3>Типи реплікації</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>🏢 LRS</h4>
+                        <p>Locally Redundant Storage<br>3 копії в одному дата-центрі<br>99.999999999% (11 9's) надійність</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🌆 ZRS</h4>
+                        <p>Zone Redundant Storage<br>3 копії в різних зонах доступності<br>Захист від збоїв зони</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🌍 GRS</h4>
+                        <p>Geo-Redundant Storage<br>6 копій (3 локально + 3 у парному регіоні)<br>Захист від регіональних катастроф</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🌐 GZRS</h4>
+                        <p>Geo-Zone-Redundant Storage<br>Комбінація ZRS і GRS<br>Найвищий рівень надійності</p>
+                    </div>
+                </div>
+
+                <h3>SLA та доступність</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Тип реплікації</th>
+                                <th>Доступність для читання</th>
+                                <th>Доступність для запису</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>LRS/ZRS</td>
+                                <td>≥ 99.9%</td>
+                                <td>≥ 99.9%</td>
+                            </tr>
+                            <tr>
+                                <td>GRS/GZRS</td>
+                                <td>≥ 99.9%</td>
+                                <td>≥ 99.9%</td>
+                            </tr>
+                            <tr>
+                                <td>RA-GRS/RA-GZRS</td>
+                                <td>≥ 99.99%</td>
+                                <td>≥ 99.9%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Slide 9: Управління -->
+            <section id="slide9" class="slide fade-in">
+                <h2>9. Управління та моніторинг</h2>
+                
+                <div class="highlight-box">
+                    <h3>Azure Storage Explorer</h3>
+                    <p>Графічний інструмент для управління Storage Account:</p>
+                    <ul>
+                        <li>Перегляд та редагування даних</li>
+                        <li>Завантаження та скачування файлів</li>
+                        <li>Управління правами доступу</li>
+                        <li>Підтримка всіх типів Storage</li>
+                    </ul>
+                </div>
+
+                <h3>Моніторинг та метрики</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>📊 Azure Monitor</h4>
+                        <p>Метрики продуктивності<br>Сповіщення про eventi<br>Логи діагностики</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📈 Storage Analytics</h4>
+                        <p>Логи запитів<br>Метрики місткості<br>Аналіз трафіку</p>
+                    </div>
+                </div>
+
+                <h3>Ключові метрики</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Метрика</th>
+                                <th>Опис</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Transactions</td>
+                                <td>Кількість запитів</td>
+                            </tr>
+                            <tr>
+                                <td>Ingress/Egress</td>
+                                <td>Вхідний/вихідний трафік</td>
+                            </tr>
+                            <tr>
+                                <td>Availability</td>
+                                <td>Відсоток успішних запитів</td>
+                            </tr>
+                            <tr>
+                                <td>E2E Latency</td>
+                                <td>Час відповіді від клієнта до сервера</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Slide 10: Практичні приклади -->
+            <section id="slide10" class="slide fade-in">
+                <h2>10. Практичні приклади</h2>
+                
+                <h3>Приклад 1: Створення Storage Account (Azure CLI)</h3>
+                <div class="code-block">
+                    <pre># Створити ресурсну групу
+az group create --name myResourceGroup --location eastus
+
+# Створити Storage Account
+az storage account create \
+  --name mystorageaccount \
+  --resource-group myResourceGroup \
+  --location eastus \
+  --sku Standard_LRS \
+  --kind StorageV2</pre>
+                </div>
+
+                <h3>Приклад 2: Робота з Blob Storage (Python)</h3>
+                <div class="code-block">
+                    <pre>from azure.storage.blob import BlobServiceClient
+
+# Підключення до Storage Account
+connection_string = "your_connection_string"
+blob_service_client = BlobServiceClient.from_connection_string(connection_string)
+
+# Створити контейнер
+container_client = blob_service_client.create_container("mycontainer")
+
+# Завантажити файл
+with open("local_file.txt", "rb") as data:
+    blob_client = blob_service_client.get_blob_client(
+        container="mycontainer", 
+        blob="uploaded_file.txt"
+    )
+    blob_client.upload_blob(data, overwrite=True)
+
+# Завантажити файл
+download_stream = blob_client.download_blob()
+with open("downloaded_file.txt", "wb") as download_file:
+    download_file.write(download_stream.readall())</pre>
+                </div>
+
+                <h3>Приклад 3: Використання Azure Files</h3>
+                <div class="code-block">
+                    <pre># Створити файловий ресурс
+az storage share create --name myfileshare --account-name mystorageaccount
+
+# Завантажити файл
+az storage file upload \
+  --share-name myfileshare \
+  --source "local_file.txt" \
+  --path "remote_file.txt" \
+  --account-name mystorageaccount</pre>
+                </div>
+
+                <h3>Приклад 4: Робота з Queue Storage (C#)</h3>
+                <div class="code-block">
+                    <pre>using Azure.Storage.Queues;
+
+// Підключення до черги
+QueueClient queueClient = new QueueClient(connectionString, "myqueue");
+
+// Створити чергу
+await queueClient.CreateIfNotExistsAsync();
+
+// Додати повідомлення
+await queueClient.SendMessageAsync("Hello, World!");
+
+// Отримати повідомлення
+QueueMessage message = await queueClient.ReceiveMessageAsync();
+Console.WriteLine($"Message: {message.MessageText}");
+
+// Видалити повідомлення
+await queueClient.DeleteMessageAsync(message.MessageId, message.PopReceipt);</pre>
+                </div>
+            </section>
+
+            <!-- Slide 11: Висновки -->
+            <section id="slide11" class="slide fade-in">
+                <h2>11. Висновки</h2>
+                
+                <h3>Основні переваги Azure Storage</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>📈 Масштабованість</h4>
+                        <p>Підтримка від кількох байт до петабайт даних</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔧 Надійність</h4>
+                        <p>Високий рівень доступності та відновлення після збоїв</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🛡️ Безпека</h4>
+                        <p>Комплексний захист даних на всіх рівнях</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💰 Економічність</h4>
+                        <p>Гнучкі моделі ціноутворення</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔗 Інтеграція</h4>
+                        <p>Тісна інтеграція з екосистемою Azure</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Рекомендації для вибору типу Storage</h3>
+                    <ul>
+                        <li><strong>Blob Storage:</strong> Для неструктурованих даних, резервних копій, медіафайлів</li>
+                        <li><strong>Azure Files:</strong> Для заміни файлових серверів, спільного доступу до файлів</li>
+                        <li><strong>Queue Storage:</strong> Для асинхронної комунікації між сервісами</li>
+                        <li><strong>Table Storage:</strong> Для NoSQL даних, каталогів, метаданих</li>
+                    </ul>
+                </div>
+
+                <h3>Важливі моменти при плануванні</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Аспект</th>
+                                <th>Рекомендації</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Вибір регіону</td>
+                                <td>Близькість до користувачів та відповідність законодавству</td>
+                            </tr>
+                            <tr>
+                                <td>Тип реплікації</td>
+                                <td>Баланс між вартістю та надійністю</td>
+                            </tr>
+                            <tr>
+                                <td>Access Tiers</td>
+                                <td>Оптимізація витрат залежно від частоти доступу</td>
+                            </tr>
+                            <tr>
+                                <td>Безпека</td>
+                                <td>Планування стратегії контролю доступу</td>
+                            </tr>
+                            <tr>
+                                <td>Моніторинг</td>
+                                <td>Налаштування відстеження та сповіщень</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <h2>Додаткові ресурси</h2>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h4>📚 Документація</h4>
+                    <p>Azure Storage Documentation<br>Azure Storage Samples</p>
+                </div>
+                <div class="resource-card">
+                    <h4>🏆 Сертифікації</h4>
+                    <p>Microsoft Azure Fundamentals (AZ-900)<br>Microsoft Azure Administrator (AZ-104)<br>Microsoft Azure Solutions Architect (AZ-305)</p>
+                </div>
+                <div class="resource-card">
+                    <h4>🛠️ Інструменти</h4>
+                    <p>Azure Storage Explorer<br>Azure CLI<br>Azure PowerShell<br>Azure Portal</p>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 3rem;">
+                <h3>🎯 Кінець презентації</h3>
+                <p style="font-size: 1.5rem; margin-top: 1rem;">Питання та обговорення</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Анімація появи слайдів при скролі
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Спостереження за всіма слайдами
+        document.querySelectorAll('.fade-in').forEach(slide => {
+            observer.observe(slide);
+        });
+
+        // Плавний скрол до секцій
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Підсвічування активної навігації
+        function updateActiveNav() {
+            const slides = document.querySelectorAll('.slide');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            slides.forEach(slide => {
+                const slideTop = slide.offsetTop - 200;
+                if (scrollY >= slideTop) {
+                    current = slide.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.background = 'rgba(0, 120, 212, 0.1)';
+                link.style.color = '#0078d4';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.background = '#0078d4';
+                    link.style.color = 'white';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        // Додавання ефектів при наведенні на картки
+        document.querySelectorAll('.feature-card, .storage-type, .security-feature, .resource-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+        });
+
+        // Покращений ефект паралаксу для заднього фону
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            document.body.style.backgroundPosition = `center ${rate}px`;
+        });
+
+        // Початкове підсвічування навігації
+        updateActiveNav();
+    </script>
+</body>
+</html>
+                

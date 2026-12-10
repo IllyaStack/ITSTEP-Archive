@@ -1,0 +1,19 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Памилка";
+}
+
+<h1 class="text-danger">Памилка.</h1>
+<h2 class="text-danger">А кароче якась памилка виходить.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>Запрошуване айді:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>Мод розробника розетки</h3>
+<p>
+    Кароче, шота пашло не так, но ти главне не хвилюйся, воно тобі і не нада тут на сайті сидіть, йди траву панюхай
+</p>

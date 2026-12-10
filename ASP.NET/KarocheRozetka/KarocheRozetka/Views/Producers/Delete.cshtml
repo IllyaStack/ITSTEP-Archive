@@ -1,0 +1,28 @@
+﻿@model KarocheRozetka.Models.Producer
+
+@{
+    ViewData["Title"] = "Виробники";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h3>Ви впевненні що хочете видалити виробника?</h3>
+<div>
+    <h4>Виробник</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ProducerName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ProducerName)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Видалити" class="btn btn-danger mt-1" /> |
+        <a asp-action="Index" class="btn btn-outline-secondary mt-1">Назад до списку</a>
+    </form>
+</div>

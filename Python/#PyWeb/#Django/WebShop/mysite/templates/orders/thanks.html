@@ -1,0 +1,32 @@
+{% extends '_layouts/base.html'%}
+
+{% block content %}
+
+<div class="section">
+	<!-- container -->
+	<div class="container">
+		<!-- row -->
+		<div class="row">
+			<!-- ------------------------------------------------------------ -->
+			<h3 style="color: chocolate;">
+				Дякуємо за замовлення, {{email}}!
+			</h3>
+			<hr>
+			<h4 style="color: rgb(50,50,50)">
+				На вказану вами при оформленні рахунку <br>
+				Email-адресу: <span style="color: yellow">{{email}}</span> <br>
+				відправлено листа із даними Вашого замовлення!
+			</h4>
+			<hr>
+			<h4 style="color: darkcyan;">
+				Наш менеджер має надіслати(маємо надію) <br>
+				Вам контактне повідомлення протягом найближчих 30 років!
+			</h4>
+			<!-- ------------------------------------------------------------ -->
+		</div>
+		<!-- /row -->
+	</div>
+	<!-- /container -->
+</div>
+
+{% endblock content %}

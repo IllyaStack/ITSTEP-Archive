@@ -1,0 +1,6 @@
+Flask
+requests
+SpeechRecognition
+gTTS
+pygame
+PyAudio

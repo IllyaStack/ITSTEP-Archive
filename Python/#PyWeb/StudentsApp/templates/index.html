@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentsApp - main</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <header>
+        <h2>StudentsApp</h2>
+        <h4>Home Page</h4>
+        <hr>
+    </header>
+    <main>
+        <form action="{{ url_for('add_student') }}" method="post">
+            <label for="name">Name: </label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="age">Age: </label>
+            <input type="text" id="age" name="age" required>          
+
+            <label for="rate">Rate: </label>
+            <input type="text" id="rate" name="rate" required>
+            
+            <input type="submit" value="Add student">
+        </form>
+
+        <hr>
+
+        <h3>Students List</h3>
+        {% if not students_list %}
+            <h4>
+                Students List Doesn't Exist
+            </h4>
+        {% else %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>   
+                        <th>Age</th>
+                        <th>Rate</th>
+                        <th>Movement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students_list %}
+                        <tr>
+                            <td>{{ student.id }}</td>
+                            <td>{{ student.name }}</td>
+                            <td>{{ student.age }}</td>
+                            <td>{{ student.rate }}</td>
+                            <td>
+                                <form action="{{ url_for('delete_student', student_id=student['id']) }}" method="post">
+                                    <input type="submit" value="Delete">
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </main>
+</body>
+</html>

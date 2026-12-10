@@ -1,0 +1,94 @@
+﻿@model Novyni365.Models.Article
+
+@{
+    ViewData["Title"] = "Створення";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 style="color: wheat">@ViewData["Title"]</h1>
+
+<h4>Новина</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!--Here will be Title section-->
+            <!--Title-->
+            <div class="form-group">
+                <label asp-for="Title" class="control-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <!--Description-->
+            <div class="form-group">
+                <label asp-for="Description" class="control-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <!--Content-->
+            <div class="form-group">
+                <label asp-for="Content" class="control-label"></label>
+                <textarea asp-for="Content" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Content" class="text-danger"></span>
+            </div>
+
+            <!--Date-->
+            <div class="form-group">
+                <label asp-for="PublishDate" class="control-label"></label>
+                <input asp-for="PublishDate" class="form-control" />
+                <span asp-validation-for="PublishDate" class="text-danger"></span>
+            </div>
+
+            <!--Time-->
+            <div class="form-group">
+                <label asp-for="PublishTime" class="control-label"></label>
+                <input asp-for="PublishTime" class="form-control" />
+                <span asp-validation-for="PublishTime" class="text-danger"></span>
+            </div>
+
+            <!--Image-->
+            <div class="form-group">
+                <label asp-for="ImagePath" class="control-label"></label>
+                <input asp-for="ImagePath" class="form-control" type="file" name="uploadFileNews"/>
+                <span asp-validation-for="ImagePath" class="text-danger"></span>
+            </div>
+
+            <!--Category-->
+            <div class="form-group">
+                <label asp-for="Category" class="control-label"></label>    
+                <select asp-for="CategoryId" class ="form-control" asp-items="ViewBag.CategoryId"></select>
+            </div>
+
+            <!--Status-->
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <select asp-for="StatusId" class="form-control" asp-items="ViewBag.StatusId"></select>
+            </div>
+
+            <!--This is already quit-create button-->
+            <div class="form-group mt-1">
+                <input type="submit" value="Створити" class="btn btn-success px-5" />
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index" class="btn btn-primary mt-1">Назад до списку</a>
+</div>
+
+<style>
+    label{
+        margin-top: 7px
+    }
+</style>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

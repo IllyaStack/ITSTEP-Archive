@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityRole>
+
+@{
+	ViewData["Title"] = "Управління ролями";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="smooth-zoom">
+	@ViewData["Title"]
+</h1>
+
+<hr />
+
+<style>
+	.smooth-zoom {
+		transition: transform 0.4s ease;
+	}
+
+		.smooth-zoom:hover {
+			transform: scale(1.1);
+		}
+
+	.smooth-unzoom {
+		transition: transform 0.4s ease;
+	}
+
+		.smooth-unzoom:hover {
+			transform: scale(0.9);
+		}
+</style>

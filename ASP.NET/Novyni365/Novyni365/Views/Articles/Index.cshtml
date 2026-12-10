@@ -1,0 +1,157 @@
+﻿@model Novyni365.VievModels.ArticlesViewModel
+
+@addTagHelper *, Novyni365
+
+@{
+    ViewData["Title"] = "Новини";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 style="color: wheat">@ViewData["Title"]</h1>
+
+@if(User.IsInRole("Admin")){
+<p>
+        <a asp-action="Create" class="btn btn-warning">Додати новину</a>
+</p>
+}
+
+<form method="get">
+    <div class="form-inline form-group">
+        <table>
+            <tr>
+                <td>
+                    <label class="control-label mb-1" style="font-weight: bold">Категорії: </label>
+                    &nbsp;&nbsp;
+                    <select name="categoryId" class="form-control mb-1" asp-items="Model.Categories" style="width: 300px"></select>
+                </td>
+                <td>
+                    <label class="control-label mb-1" style="font-weight: bold">Статуси: </label>
+                    &nbsp;&nbsp;
+                    <select name="statusId" class="form-control mb-1" asp-items="Model.Statuses" style="width: 300px"></select>
+                </td>
+            </tr>
+        </table>
+        <input type="submit" value="Обрати" class="btn btn-success mb-3" style="width:120px"/>
+    </div>
+</form>
+
+@* <table class="table">
+    <thead>
+        <tr>
+            <th>
+                Назва
+            </th>
+            <th>
+                Опис
+            </th>
+            <th>
+                Контент
+            </th>
+            <th>
+                Дата публікації
+            </th>
+            <th>
+                Час публікації
+            </th>
+            <th>
+                Зображення
+            </th>
+            <th>
+                Категорія
+            </th>
+            <th>
+                Статус
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Articles!) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Content)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PublishDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PublishTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ImagePath)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Category.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status.Name)
+            </td>
+            <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary">Деталі</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">Відредагувати</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Видалити</a>
+                    }
+            </td>
+        </tr>
+}
+    </tbody>
+</table> *@
+
+@foreach(var item in Model.Articles!)
+{
+    <div class="card my-card">
+        <div class="card-header">
+            @Html.DisplayFor(modelItem => item.PublishDate)
+            @Html.DisplayFor(modelItem => item.PublishTime)
+        </div>
+        <div class="card-body">
+            <img src="@Html.DisplayFor(modelItem => item.ImagePath)" alt="-" class="post-img"/>
+            <h5 class="card-title">@Html.DisplayFor(modelItem => item.Title)</h5>
+            <h6 class="card-title">@Html.DisplayFor(modelItem => item.Category!.Name)</h6>
+            <h6 class="card-title">@Html.DisplayFor(modelItem => item.Status!.Name)</h6>
+            <p class="card-text">@Html.DisplayFor(modelItem => item.Description)</p>
+            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary">Деталі</a>
+            
+        </div>
+        <div class="card-footer">
+            <span>|</span>
+            <a asp-action="Index" asp-controller="Comments" asp-route-id="@item.Id" class="btn btn-primary">Коментарі</a>
+            <span>|</span>
+			@if (User.IsInRole("Admin"))
+			{
+				<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">Відредагувати</a>
+                <span>|</span>
+				<a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Видалити</a>
+                <span>|</span>
+			}
+        </div>
+    </div>
+}
+
+<br />
+
+<!-- Pagination NavPanel -->
+
+<page-link page-model="Model.Paginator" page-action="Index">
+</page-link>
+
+<!-- /Pagination NavPanel-->
+
+<style>
+    .post-img{
+        width:100px;
+        float:left;
+        margin-right:20px;
+    }
+    .my-card{
+        margin-top:20px;
+    }
+</style> 

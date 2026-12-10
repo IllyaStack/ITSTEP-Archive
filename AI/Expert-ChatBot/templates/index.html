@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MandryUA - Expert AI</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: sans-serif;
+            text-align: center;
+        }
+        #status {
+            margin: 20px;
+            color: #00ff00;
+            font-weight: bold;
+        }
+        canvas {
+            width: 80%;
+            height: 150px;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .chat-log {
+            max-width: 600px;
+            margin: 20px auto;
+            text-align: left;
+            background-color: #222;
+            padding: 15px;
+            border-radius: 10px;
+            height: 200px;
+            overflow-y: auto;
+        }
+        .ai-msg {
+            color: #4db8ff;
+            margin-bottom: 10px;
+            border-left: 3px solid #4db8ff;
+            padding-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>MandryUA - Голосовий асистент</h1>
+    <div id="status">З'єднання встановлено...</div>
+    <canvas id="visualizer"></canvas>
+    <div class="chat-log" id="chat">
+        <div class="ai-msg">
+            Чекаю на Ваші запитання про тури!
+        </div>
+    </div>
+    <script>
+        const socket = new WebSocket(`ws://${window.location.host}/ws/audio`);
+        const chat = document.getElementById('chat');
+        const status = document.getElementById('status');
+        const canvas = document.getElementById('visualizer');
+        const canvasCtx = canvas.getContext('2d');
+
+        socket.onopen = () => {
+            console.log('WebSocket -> з`єднання з сервером встановлено');
+        };
+        
+        let currentAudio = null; 
+
+        socket.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+
+            if (data.text) {
+                chat.innerText += `
+                    <div class="ai-msg">
+                        <b>AI: </b> ${data.text}
+                    </div>
+                `;
+                chat.scrollTop = chat.scrollHeight;
+            }
+
+            if (data.audio) {
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio = null;
+                }
+                currentAudio = new Audio(`data:audio/mpeg;base64,${data.audio}`);
+                currentAudio.play();
+            }
+        };
+        
+        socket.onerror = (error) => {
+            console.log(`Помилка WebSocket: ${error}`);
+        }
+
+        async function startApp() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    audio: true
+                });
+
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const source = audioContext.createMediaStreamSource(stream);
+                const analyzer = audioContext.createAnalyser();
+
+                analyzer.fftSize = 256;
+                source.connect(analyzer);
+
+                const bufferLenght = analyzer.frequencyBinCount;
+                const dataArray = new Uint8Array(bufferLenght);
+
+                function draw() {
+                    requestAnimationFrame(draw);
+
+                    analyzer.getByteFrequencyData(dataArray);
+                    canvasCtx.fillStyle = '#1a1a1a';
+                    canvasCtx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    const barWidth = (canvas.widht / bufferLenght) * 2.5;
+                    let barHeight;
+                    let x = 0;
+
+                    for (let i = 0; i < bufferLenght; i++) {
+                        barHeight = dataArray[i] / 2;
+                        canvasCtx.fillStyle = `rgb(50, 150, ${barHeigh + 100})`;
+                        canvasCtx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
+                        x += barWidth + 1;
+                    }
+                }
+                draw();
+
+                const mediaRecorder = new MediaRecorder(stream, {
+                    mimeType: 'audio/webm; codecs=opus'
+                });
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0 && socket.readyState === WebSocket.OPEN){
+                        socket.send(event.data);
+                    }
+                };
+
+                mediaRecorder.start(250);
+                console.log('Запис розпочаток, дані відправляються...');
+            }catch (err) {
+                console.log(`Помилка доступу до мікрофона або ініціалізації: ${err}`);
+                status.innerText = 'Помилка мікрофона!';
+            }
+        }
+    
+        startApp();
+    </script>
+</body>
+</html>

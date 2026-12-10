@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+
+    <p id="Log"></p>
+
+    <script>
+
+
+
+        /*function max() {
+            if (arguments.length == 0)
+                return undefined;
+
+            ret = arguments[0];
+
+            for (i = 1; i < arguments.length; i++)
+                if (arguments[i] > ret)
+                    ret = arguments[i];
+
+            return ret;
+        }
+
+        console.log(max(1.5,3.5,-1.6,0.9,4.4,2.7)); */
+
+        /*function logArguments(x) {
+            console.log('x = ' + x);
+            for (i = 0; i < arguments.length; i++)
+                console.log('argument' + (i + 1) + ' = ' + arguments[i]);
+        }
+        logArguments('text');
+        logArguments(10, 20, 30);
+        logArguments();*/
+
+        /*
+        function showArguments() {
+            for (i = 0; i < arguments.length; i++)
+                console.log('argument' + (i + 1) + ' = ' + arguments[i]);
+        }
+
+        logArguments(1, 2, 3);*/
+
+        /*function logArguments() {
+            console.log(arguments);
+        }
+
+        logArguments(1, 2, 3);*/
+
+        /*
+        function bankerRound(x) {
+            if (Math.round(x) % 2 == 0)
+                return Math.round(x);
+            else {
+                if (x < Math.round(x))
+                    return Math.round(x) - 1;
+                else
+                    return Math.round(x) + 1;
+            }
+        }
+
+        x = 3.21;
+        console.log(bankerRound(x));*/
+
+        /*
+        function cube(x) {
+            return x * x * x;
+        }
+
+        x = 5;
+        y = cube(x);
+
+        console.log('y = ' + y); */
+
+        /*
+        function incAndLog(x) {
+            x = x + 1;
+            alert('x = ' + x);
+            Log.innerHTML += "<br>inc x = " + x;
+        }
+
+        x = 5;
+        Log.innerHTML += "x = " + x;
+        incAndLog(x);
+        Log.innerHTML += "<br>x = " + x; */
+
+        /* Function:
+        // function funcName(arg1, agr2, ...) { ... }
+        function show5Blocks() {
+            for (i = 1; i <= 5; i++)
+                document.write("<h2>Header " + i + "</h2><br>");
+        }
+
+        show5Blocks(); */
+
+        /*loopI: for (i = 0; i < 5; i++)
+            loopJ: for (j = 0; j < 5; j++) {
+                console.log(i + ' - ' + j);
+                if (j == 3)
+                    break loopJ;
+            }
+            */
+
+        /* Gener random numbers from 1 till 10
+        // without 4
+        // count of numbers 10.
+
+        i = 0;
+        while (i < 10) {
+            rnd = Math.round(Math.random() * 10 + 1);
+
+            if (rnd == 4)
+                continue;
+
+            console.log(rnd);
+
+            i++;
+        } */
+
+        /* for-in and for-of
+
+        arr = [10, 20, 30, 40, 50];
+
+        //for in
+        for (i in arr)
+            console.log(i);
+
+        //for of
+        for (i of arr)
+            console.log(i);*/
+
+
+        /* Приклад кредитного калькулятора
+        // Ввести суму кредиту: 
+        //fund = +prompt('Enter credit sum:');
+        //percent = +prompt('Enter percents:');
+        //creditBody = fund / 12.0;
+        //balance = fund;
+        //summCreditBody = 0.0; 
+        //summPercents = 0.0;
+
+        ////
+        //for (i = 1; i <= 12; i++) {
+        //    t = balance * (percent / 100.0 / 12.0);
+
+        //    console.log("month: " + i + ", body: " +
+        //        creditBody.toFixed(2) + ', percents: ' + t.toFixed(2));
+
+        //    balance = balance - creditBody;
+
+        //    summCreditBody += creditBody;
+        //    summPercents += t;
+        //}
+
+        //console.log("Total summ: " + summCreditBody.toFixed(2) +
+            ", total percents: " + summPercents.toFixed(2));*/
+        
+        //for (i = 0, j = 0; i < 5, j < 10; i++, j+=2)
+        //    console.log(i + ' - ' + j);
+
+        /*
+        var txt;
+
+        do
+            txt = prompt("Confirm yes or no");
+        while (txt != "yes" && txt != "no");
+
+        alert("Your choice: " + txt);
+
+        */
+
+    </script>
+</body>
+</html>

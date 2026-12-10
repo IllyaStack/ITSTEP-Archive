@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Контакти";
+}
+<h1 class=" smooth-zoom">@ViewData["Title"]</h1>
+
+<div class="container mt-5">
+    <h1 class="text-success mb-4 smooth-zoom">Зв’яжіться з нами</h1>
+
+    <p class ="smooth-zoom">Маєш запитання, пропозиції чи хочеш приєднатися до нашої команди? Ми завжди відкриті до спілкування!</p>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h4 class="smooth-zoom">📧 Електронна пошта</h4>
+            <p class="smooth-zoom"><a href="mailto:support@eduhub.ua">support@eduhub.ua</a></p>
+
+            <h4 class="smooth-zoom">📞 Телефон</h4>
+            <p class="smooth-zoom">+380 (99) 123-45-67 (пн-пт: 09:00 – 18:00)</p>
+
+            <h4 class="smooth-zoom">🌐 Соцмережі</h4>
+            <p>
+                <a href="#" class="btn btn-outline-info smooth-zoom">Facebook</a> |
+                <a href="#" class="btn btn-outline-info smooth-zoom">Instagram</a> |
+                <a href="#" class="btn btn-outline-info smooth-zoom">Telegram</a>
+            </p>
+        </div>
+        <div class="col-md-6 smooth-zoom">
+            <h4>📝 Швидке повідомлення</h4>
+            <form>
+                <div class="form-group">
+                    <label for="name">Ім’я</label>
+                    <input type="text" class="form-control smooth-zoom" id="name" placeholder="Ваше ім’я" />
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control smooth-zoom" id="email" placeholder="Ваша пошта" />
+                </div>
+                <div class="form-group">
+                    <label for="message">Повідомлення</label>
+                    <textarea class="form-control smooth-zoom" id="message" rows="4" placeholder="Що ви хочете нам сказати?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-info mt-2">Надіслати</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .smooth-zoom {
+        transition: transform 0.4s ease;
+    }
+
+        .smooth-zoom:hover {
+            transform: scale(1.1);
+        }
+
+    .smooth-unzoom {
+        transition: transform 0.4s ease;
+    }
+
+        .smooth-unzoom:hover {
+            transform: scale(0.9);
+        }
+</style>

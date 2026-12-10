@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLite та Python - Навчальна презентація</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            display: none;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.5s ease;
+        }
+
+        .slide.active {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+
+        .slide h2 {
+            color: #34495e;
+            font-size: 2em;
+            margin-bottom: 20px;
+            margin-top: 30px;
+        }
+
+        .slide h3 {
+            color: #7f8c8d;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            margin-top: 25px;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .slide ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin: 20px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: "Python";
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: #3498db;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+        }
+
+        .sql-block {
+            background: #27ae60;
+            color: white;
+        }
+
+        .sql-block::before {
+            content: "SQL";
+            background: #2ecc71;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            z-index: 1000;
+        }
+
+        .highlight {
+            background: #f1c40f;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .info-box {
+            background: #ecf0f1;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background: #fdf2e9;
+            border-left: 4px solid #e67e22;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .title-slide {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .title-slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            border: none;
+            color: white;
+        }
+
+        .title-slide .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .title-slide .author {
+            font-size: 1.2em;
+            opacity: 0.8;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .interactive-demo {
+            background: #f8f9fa;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .demo-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 10px;
+        }
+
+        .demo-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .demo-output {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            margin-top: 10px;
+            min-height: 40px;
+            white-space: pre-wrap;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #3498db;
+            transition: width 0.3s ease;
+            z-index: 1001;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+            }
+            .slide h1 {
+                font-size: 2em;
+            }
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-counter" id="slideCounter">1 / 12</div>
+    
+    <div class="presentation-container">
+        <!-- Слайд 1: Титульний -->
+        <div class="slide active title-slide">
+            <h1>🗃️ SQLite та Python</h1>
+            <div class="subtitle">Знайомство із SQLite та його використанням в Python-додатках</div>
+            <div class="author">Навчальна презентація для студентів 2 курсу</div>
+        </div>
+
+        <!-- Слайд 2: Що таке SQLite -->
+        <div class="slide">
+            <h1>Що таке SQLite?</h1>
+            <div class="two-column">
+                <div>
+                    <h3>Основні характеристики:</h3>
+                    <ul>
+                        <li><span class="highlight">Вбудована база даних</span> - не потребує сервера</li>
+                        <li><span class="highlight">Файлова база</span> - вся БД зберігається в одному файлі</li>
+                        <li><span class="highlight">Легка та швидка</span> - мінімальне споживання ресурсів</li>
+                        <li><span class="highlight">Самодостатня</span> - не потребує конфігурації</li>
+                        <li><span class="highlight">Кросплатформенна</span> - працює на всіх ОС</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="info-box">
+                        <strong>💡 Цікавий факт:</strong><br>
+                        SQLite - найбільш поширена база даних у світі! Вона використовується в мільярдах пристроїв: смартфонах, браузерах, операційних системах.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 3: Переваги SQLite -->
+        <div class="slide">
+            <h1>Переваги SQLite для розробки</h1>
+            <div class="two-column">
+                <div>
+                    <h3>✅ Переваги:</h3>
+                    <ul>
+                        <li>Не потребує установки сервера БД</li>
+                        <li>Ідеальна для прототипування</li>
+                        <li>Відмінна для мобільних додатків</li>
+                        <li>Підтримує більшість SQL стандартів</li>
+                        <li>ACID транзакції</li>
+                        <li>Відкритий код та безкоштовна</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>⚠️ Обмеження:</h3>
+                    <ul>
+                        <li>Не підходить для високонавантажених додатків</li>
+                        <li>Обмежена підтримка користувачів одночасно</li>
+                        <li>Немає вбудованої аутентифікації</li>
+                        <li>Обмежені можливості масштабування</li>
+                    </ul>
+                    <div class="warning-box">
+                        <strong>📝 Примітка:</strong> SQLite ідеальна для навчання, прототипування та невеликих до середніх проектів.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 4: Модуль sqlite3 в Python -->
+        <div class="slide">
+            <h1>Модуль sqlite3 в Python</h1>
+            <p>Python має вбудований модуль <span class="highlight">sqlite3</span>, який надає інтерфейс для роботи з базами даних SQLite.</p>
+            
+            <h3>Основні компоненти:</h3>
+            <ul>
+                <li><strong>Connection</strong> - з'єднання з базою даних</li>
+                <li><strong>Cursor</strong> - об'єкт для виконання SQL запитів</li>
+                <li><strong>Row</strong> - представлення рядка результату</li>
+            </ul>
+
+            <div class="code-block">
+import sqlite3
+
+# Підключення до бази даних (створює файл, якщо не існує)
+conn = sqlite3.connect('example.db')
+
+# Створення курсора для виконання запитів
+cursor = conn.cursor()
+
+# Виконання SQL запиту
+cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")
+
+# Закриття з'єднання
+conn.close()
+            </div>
+        </div>
+
+        <!-- Слайд 5: Створення бази даних та таблиць -->
+        <div class="slide">
+            <h1>Створення бази даних та таблиць</h1>
+            
+            <div class="code-block">
+import sqlite3
+
+# Створення/підключення до бази даних
+conn = sqlite3.connect('students.db')
+cursor = conn.cursor()
+
+# Створення таблиці
+cursor.execute('''
+    CREATE TABLE IF NOT EXISTS students (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        age INTEGER,
+        course TEXT,
+        email TEXT UNIQUE
+    )
+''')
+
+# Збереження змін
+conn.commit()
+conn.close()
+            </div>
+
+            <div class="info-box">
+                <strong>🔑 Ключові моменти:</strong><br>
+                • <code>IF NOT EXISTS</code> - запобігає помилці при повторному створенні<br>
+                • <code>PRIMARY KEY AUTOINCREMENT</code> - автоматична нумерація<br>
+                • <code>commit()</code> - збереження змін в базі даних
+            </div>
+        </div>
+
+        <!-- Слайд 6: Вставка даних -->
+        <div class="slide">
+            <h1>Вставка даних (INSERT)</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h3>Вставка одного запису:</h3>
+                    <div class="code-block">
+cursor.execute('''
+    INSERT INTO students 
+    (name, age, course, email) 
+    VALUES (?, ?, ?, ?)
+''', ('Олексій Іваненко', 20, 'Інформатика', 'alex@gmail.com'))
+
+conn.commit()
+                    </div>
+                </div>
+                <div>
+                    <h3>Вставка декількох записів:</h3>
+                    <div class="code-block">
+students_data = [
+    ('Марія Петренко', 19, 'Математика', 'maria@gmail.com'),
+    ('Андрій Сидоренко', 21, 'Фізика', 'andrii@gmail.com'),
+    ('Катерина Коваленко', 20, 'Хімія', 'kate@gmail.com')
+]
+
+cursor.executemany('''
+    INSERT INTO students 
+    (name, age, course, email) 
+    VALUES (?, ?, ?, ?)
+''', students_data)
+
+conn.commit()
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Безпека:</strong> Завжди використовуйте параметризовані запити (?) для запобігання SQL-ін'єкціям!
+            </div>
+        </div>
+
+        <!-- Слайд 7: Вибірка даних -->
+        <div class="slide">
+            <h1>Вибірка даних (SELECT)</h1>
+            
+            <div class="code-block">
+# Вибірка всіх записів
+cursor.execute("SELECT * FROM students")
+all_students = cursor.fetchall()
+print("Всі студенти:", all_students)
+
+# Вибірка з умовою
+cursor.execute("SELECT name, course FROM students WHERE age > ?", (19,))
+older_students = cursor.fetchall()
+
+# Вибірка одного запису
+cursor.execute("SELECT * FROM students WHERE email = ?", ('alex@gmail.com',))
+student = cursor.fetchone()
+
+# Ітерація по результатах
+cursor.execute("SELECT name, course FROM students")
+for row in cursor:
+    print(f"Студент: {row[0]}, Курс: {row[1]}")
+            </div>
+
+            <h3>Методи отримання результатів:</h3>
+            <ul>
+                <li><code>fetchone()</code> - повертає один рядок</li>
+                <li><code>fetchall()</code> - повертає всі рядки як список</li>
+                <li><code>fetchmany(size)</code> - повертає вказану кількість рядків</li>
+            </ul>
+        </div>
+
+        <!-- Слайд 8: Оновлення та видалення -->
+        <div class="slide">
+            <h1>Оновлення та видалення даних</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h3>Оновлення (UPDATE):</h3>
+                    <div class="code-block">
+# Оновлення даних студента
+cursor.execute('''
+    UPDATE students 
+    SET age = ?, course = ? 
+    WHERE name = ?
+''', (21, 'Комп\'ютерні науки', 'Олексій Іваненко'))
+
+# Перевірка кількості оновлених рядків
+print(f"Оновлено рядків: {cursor.rowcount}")
+
+conn.commit()
+                    </div>
+                </div>
+                <div>
+                    <h3>Видалення (DELETE):</h3>
+                    <div class="code-block">
+# Видалення конкретного студента
+cursor.execute('''
+    DELETE FROM students 
+    WHERE email = ?
+''', ('old@email.com',))
+
+# Видалення за умовою
+cursor.execute('''
+    DELETE FROM students 
+    WHERE age < ?
+''', (18,))
+
+conn.commit()
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Порада:</strong> Завжди використовуйте WHERE клаузулу при UPDATE та DELETE, щоб не змінити/видалити всі записи випадково!
+            </div>
+        </div>
+
+        <!-- Слайд 9: Контекстний менеджер -->
+        <div class="slide">
+            <h1>Використання контекстного менеджера</h1>
+            
+            <p>Рекомендований спосіб роботи з SQLite - використання <span class="highlight">контекстного менеджера</span> (with statement):</p>
+
+            <div class="code-block">
+import sqlite3
+
+# Автоматичне керування з'єднанням
+with sqlite3.connect('students.db') as conn:
+    cursor = conn.cursor()
+    
+    # Створення таблиці
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS grades (
+            student_id INTEGER,
+            subject TEXT,
+            grade INTEGER,
+            date TEXT,
+            FOREIGN KEY (student_id) REFERENCES students (id)
+        )
+    ''')
+    
+    # Вставка даних
+    cursor.execute('''
+        INSERT INTO grades (student_id, subject, grade, date) 
+        VALUES (?, ?, ?, ?)
+    ''', (1, 'Математика', 5, '2024-12-01'))
+    
+    # conn.commit() викликається автоматично
+    # conn.close() викликається автоматично
+            </div>
+
+            <div class="info-box">
+                <strong>🎯 Переваги:</strong> Автоматично закриває з'єднання та обробляє помилки, навіть якщо виникне виняток.
+            </div>
+        </div>
+
+        <!-- Слайд 10: Обробка помилок -->
+        <div class="slide">
+            <h1>Обробка помилок</h1>
+            
+            <div class="code-block">
+import sqlite3
+
+try:
+    with sqlite3.connect('students.db') as conn:
+        cursor = conn.cursor()
+        
+        # Спроба вставити дублікат email (порушення UNIQUE)
+        cursor.execute('''
+            INSERT INTO students (name, age, course, email) 
+            VALUES (?, ?, ?, ?)
+        ''', ('Новий Студент', 20, 'IT', 'alex@gmail.com'))
+        
+except sqlite3.IntegrityError as e:
+    print(f"Помилка цілісності даних: {e}")
+    
+except sqlite3.OperationalError as e:
+    print(f"Операційна помилка: {e}")
+    
+except sqlite3.Error as e:
+    print(f"Загальна помилка SQLite: {e}")
+    
+finally:
+    print("Операція завершена")
+            </div>
+
+            <h3>Основні типи помилок:</h3>
+            <ul>
+                <li><code>IntegrityError</code> - порушення обмежень (UNIQUE, NOT NULL, FOREIGN KEY)</li>
+                <li><code>OperationalError</code> - помилки в SQL запитах або структурі БД</li>
+                <li><code>DatabaseError</code> - загальні помилки бази даних</li>
+            </ul>
+        </div>
+
+        <!-- Слайд 11: Практичний приклад -->
+        <div class="slide">
+            <h1>Практичний приклад: Система управління студентами</h1>
+            
+            <div class="code-block">
+import sqlite3
+from datetime import datetime
+
+class StudentManager:
+    def __init__(self, db_name='university.db'):
+        self.db_name = db_name
+        self.init_database()
+    
+    def init_database(self):
+        with sqlite3.connect(self.db_name) as conn:
+            cursor = conn.cursor()
+            cursor.execute('''
+                CREATE TABLE IF NOT EXISTS students (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    age INTEGER CHECK(age > 0),
+                    course TEXT NOT NULL,
+                    email TEXT UNIQUE NOT NULL,
+                    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+                )
+            ''')
+    
+    def add_student(self, name, age, course, email):
+        try:
+            with sqlite3.connect(self.db_name) as conn:
+                cursor = conn.cursor()
+                cursor.execute('''
+                    INSERT INTO students (name, age, course, email) 
+                    VALUES (?, ?, ?, ?)
+                ''', (name, age, course, email))
+                return cursor.lastrowid
+        except sqlite3.IntegrityError:
+            return None
+    
+    def get_students_by_course(self, course):
+        with sqlite3.connect(self.db_name) as conn:
+            cursor = conn.cursor()
+            cursor.execute('''
+                SELECT * FROM students WHERE course = ? 
+                ORDER BY name
+            ''', (course,))
+            return cursor.fetchall()
+
+# Використання
+manager = StudentManager()
+student_id = manager.add_student('Іван Петров', 19, 'Програмування', 'ivan@university.edu')
+students = manager.get_students_by_course('Програмування')
+            </div>
+        </div>
+
+        <!-- Слайд 12: Інтерактивна демонстрація -->
+        <div class="slide">
+            <h1>🔧 Інтерактивна демонстрація</h1>
+            
+            <div class="interactive-demo">
+                <h3>Спробуйте SQL запити:</h3>
+                <textarea class="demo-input" id="sqlInput" placeholder="Введіть SQL запит, наприклад: SELECT * FROM students">SELECT * FROM students</textarea>
+                <button class="demo-btn" onclick="executeDemoSQL()">Виконати запит</button>
+                <button class="demo-btn" onclick="resetDemo()" style="background: #e74c3c;">Скинути дані</button>
+                
+                <div class="demo-output" id="sqlOutput">Результат з'явиться тут...</div>
+            </div>
+
+            <div class="info-box">
+                <strong>💻 Спробуйте ці запити:</strong><br>
+                • <code>SELECT name, course FROM students WHERE age > 19</code><br>
+                • <code>INSERT INTO students (name, age, course, email) VALUES ('Тест Тестенко', 22, 'Тестування', 'test@test.com')</code><br>
+                • <code>UPDATE students SET age = 23 WHERE name = 'Тест Тестенко'</code><br>
+                • <code>DELETE FROM students WHERE name = 'Тест Тестенко'</code>
+            </div>
+        </div>
+
+        <!-- Слайд 13: Робота з різними типами даних -->
+        <div class="slide">
+            <h1>Робота з різними типами даних</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h3>Типи даних SQLite:</h3>
+                    <ul>
+                        <li><strong>INTEGER</strong> - цілі числа</li>
+                        <li><strong>REAL</strong> - дробові числа</li>
+                        <li><strong>TEXT</strong> - текстові рядки</li>
+                        <li><strong>BLOB</strong> - бінарні дані</li>
+                        <li><strong>NULL</strong> - відсутнє значення</li>
+                    </ul>
+
+                    <div class="code-block">
+# Вставка різних типів даних
+cursor.execute('''
+    INSERT INTO mixed_data 
+    (int_val, real_val, text_val, blob_val) 
+    VALUES (?, ?, ?, ?)
+''', (42, 3.14, 'Привіт', b'binary_data'))
+                    </div>
+                </div>
+                <div>
+                    <h3>Робота з датами:</h3>
+                    <div class="code-block">
+from datetime import datetime
+
+# Збереження дати як TEXT
+now = datetime.now().isoformat()
+cursor.execute('''
+    INSERT INTO events (name, date) 
+    VALUES (?, ?)
+''', ('Іспит з Python', now))
+
+# Вибірка та перетворення дати
+cursor.execute('''
+    SELECT name, date FROM events
+''')
+for name, date_str in cursor.fetchall():
+    date_obj = datetime.fromisoformat(date_str)
+    print(f"{name}: {date_obj.strftime('%d.%m.%Y')}")
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 14: Об'єднання таблиць (JOIN) -->
+        <div class="slide">
+            <h1>Об'єднання таблиць (JOIN)</h1>
+            
+            <div class="code-block sql-block">
+-- Створення пов'язаних таблиць
+CREATE TABLE courses (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    credits INTEGER
+);
+
+CREATE TABLE enrollments (
+    student_id INTEGER,
+    course_id INTEGER,
+    grade REAL,
+    FOREIGN KEY (student_id) REFERENCES students (id),
+    FOREIGN KEY (course_id) REFERENCES courses (id)
+);
+            </div>
+
+            <div class="code-block">
+# Python код для JOIN запитів
+cursor.execute('''
+    SELECT s.name as student_name, c.name as course_name, e.grade
+    FROM students s
+    JOIN enrollments e ON s.id = e.student_id
+    JOIN courses c ON c.id = e.course_id
+    WHERE e.grade >= 4
+    ORDER BY e.grade DESC
+''')
+
+excellent_students = cursor.fetchall()
+for student_name, course_name, grade in excellent_students:
+    print(f"{student_name}: {course_name} - {grade}")
+            </div>
+        </div>
+
+        <!-- Слайд 15: Агрегатні функції -->
+        <div class="slide">
+            <h1>Агрегатні функції та групування</h1>
+            
+            <div class="code-block">
+# Підрахунок студентів по курсах
+cursor.execute('''
+    SELECT course, COUNT(*) as student_count, AVG(age) as avg_age
+    FROM students 
+    GROUP BY course
+    ORDER BY student_count DESC
+''')
+
+for course, count, avg_age in cursor.fetchall():
+    print(f"Курс: {course}, Студентів: {count}, Середній вік: {avg_age:.1f}")
+
+# Пошук найстаршого та наймолодшого студента
+cursor.execute('''
+    SELECT 
+        MAX(age) as oldest,
+        MIN(age) as youngest,
+        COUNT(*) as total_students
+    FROM students
+''')
+
+stats = cursor.fetchone()
+print(f"Найстарший: {stats[0]}, Наймолодший: {stats[1]}, Всього: {stats[2]}")
+            </div>
+
+            <h3>Основні агрегатні функції:</h3>
+            <ul>
+                <li><code>COUNT()</code> - підрахунок записів</li>
+                <li><code>SUM()</code> - сума значень</li>
+                <li><code>AVG()</code> - середнє арифметичне</li>
+                <li><code>MAX()/MIN()</code> - максимальне/мінімальне значення</li>
+            </ul>
+        </div>
+
+        <!-- Слайд 16: Робота з Row Factory -->
+        <div class="slide">
+            <h1>Покращення роботи з результатами</h1>
+            
+            <p>За замовчуванням SQLite повертає результати як кортежі. <span class="highlight">Row Factory</span> дозволяє отримувати результати у зручнішому форматі:</p>
+
+            <div class="two-column">
+                <div>
+                    <h3>Звичайний спосіб (кортежі):</h3>
+                    <div class="code-block">
+cursor.execute("SELECT name, age, course FROM students")
+for row in cursor.fetchall():
+    print(f"Ім'я: {row[0]}")
+    print(f"Вік: {row[1]}")
+    print(f"Курс: {row[2]}")
+                    </div>
+                </div>
+                <div>
+                    <h3>З Row Factory (словники):</h3>
+                    <div class="code-block">
+import sqlite3
+
+conn = sqlite3.connect('students.db')
+conn.row_factory = sqlite3.Row
+cursor = conn.cursor()
+
+cursor.execute("SELECT name, age, course FROM students")
+for row in cursor.fetchall():
+    print(f"Ім'я: {row['name']}")
+    print(f"Вік: {row['age']}")
+    print(f"Курс: {row['course']}")
+    # Також можна: row[0], row[1], row[2]
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>✨ Переваги Row Factory:</strong> Доступ до даних за назвою колонки, простіше читання коду, менше помилок.
+            </div>
+        </div>
+
+        <!-- Слайд 17: Транзакції -->
+        <div class="slide">
+            <h1>Транзакції в SQLite</h1>
+            
+            <p>Транзакції забезпечують <span class="highlight">цілісність даних</span> при виконанні декількох пов'язаних операцій:</p>
+
+            <div class="code-block">
+import sqlite3
+
+def transfer_credits(student_from, student_to, amount):
+    try:
+        with sqlite3.connect('university.db') as conn:
+            cursor = conn.cursor()
+            
+            # Початок транзакції (автоматично з 'with')
+            
+            # Перевірка балансу
+            cursor.execute('SELECT credits FROM students WHERE id = ?', (student_from,))
+            from_balance = cursor.fetchone()[0]
+            
+            if from_balance < amount:
+                raise ValueError("Недостатньо кредитів")
+            
+            # Списання кредитів
+            cursor.execute('''
+                UPDATE students SET credits = credits - ? WHERE id = ?
+            ''', (amount, student_from))
+            
+            # Зарахування кредитів
+            cursor.execute('''
+                UPDATE students SET credits = credits + ? WHERE id = ?
+            ''', (amount, student_to))
+            
+            # commit() викликається автоматично при успішному виході з 'with'
+            print(f"Переказано {amount} кредитів")
+            
+    except Exception as e:
+        # rollback() викликається автоматично при помилці
+        print(f"Помилка переказу: {e}")
+            </div>
+        </div>
+
+        <!-- Слайд 18: Індекси та продуктивність -->
+        <div class="slide">
+            <h1>Оптимізація продуктивності</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h3>Створення індексів:</h3>
+                    <div class="code-block">
+# Створення індексу для швидкого пошуку
+cursor.execute('''
+    CREATE INDEX IF NOT EXISTS idx_student_email 
+    ON students(email)
+''')
+
+cursor.execute('''
+    CREATE INDEX IF NOT EXISTS idx_student_course 
+    ON students(course)
+''')
+
+# Композитний індекс
+cursor.execute('''
+    CREATE INDEX IF NOT EXISTS idx_course_age 
+    ON students(course, age)
+''')
+                    </div>
+                </div>
+                <div>
+                    <h3>Аналіз продуктивності:</h3>
+                    <div class="code-block">
+# Використання EXPLAIN QUERY PLAN
+cursor.execute('''
+    EXPLAIN QUERY PLAN 
+    SELECT * FROM students 
+    WHERE email = 'alex@gmail.com'
+''')
+
+plan = cursor.fetchall()
+for row in plan:
+    print(row)
+
+# Вимірювання часу виконання
+import time
+
+start = time.time()
+cursor.execute("SELECT COUNT(*) FROM students")
+result = cursor.fetchone()
+end = time.time()
+
+print(f"Запит виконано за {end - start:.4f} секунд")
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚡ Поради з оптимізації:</strong> Створюйте індекси для часто використовуваних полів у WHERE клаузулах, але не зловживайте - індекси займають місце та сповільнюють INSERT/UPDATE.
+            </div>
+        </div>
+
+        <!-- Слайд 19: Підключення до SQLite Browser -->
+        <div class="slide">
+            <h1>Інструменти для роботи з SQLite</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h3>🔍 DB Browser for SQLite:</h3>
+                    <ul>
+                        <li>Графічний інтерфейс для перегляду БД</li>
+                        <li>Редагування даних через таблиці</li>
+                        <li>Виконання SQL запитів</li>
+                        <li>Експорт/імпорт даних</li>
+                        <li>Візуалізація структури БД</li>
+                    </ul>
+
+                    <h3>🔗 Корисні команди SQLite:</h3>
+                    <div class="code-block sql-block">
+-- Перегляд структури таблиці
+PRAGMA table_info(students);
+
+-- Список всіх таблиць
+SELECT name FROM sqlite_master 
+WHERE type='table';
+
+-- Розмір бази даних
+SELECT page_count * page_size as size 
+FROM pragma_page_count(), pragma_page_size();
+                    </div>
+                </div>
+                <div>
+                    <h3>🐍 Python інструменти:</h3>
+                    <div class="code-block">
+# Створення backup бази даних
+def backup_database(source, destination):
+    with sqlite3.connect(source) as src:
+        with sqlite3.connect(destination) as dst:
+            src.backup(dst)
+
+# Дамп бази в SQL файл
+def dump_database(db_file, sql_file):
+    with sqlite3.connect(db_file) as conn:
+        with open(sql_file, 'w') as f:
+            for line in conn.iterdump():
+                f.write('%s\n' % line)
+
+# Виконання SQL файлу
+def execute_sql_file(db_file, sql_file):
+    with sqlite3.connect(db_file) as conn:
+        with open(sql_file, 'r') as f:
+            sql_script = f.read()
+            conn.executescript(sql_script)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 20: Висновки та рекомендації -->
+        <div class="slide">
+            <h1>Висновки та рекомендації</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h3>🎯 Основні переваги SQLite + Python:</h3>
+                    <ul>
+                        <li>Простота у використанні</li>
+                        <li>Не потребує налаштування сервера</li>
+                        <li>Ідеальна для навчання SQL</li>
+                        <li>Вбудована підтримка в Python</li>
+                        <li>Відмінна для прототипування</li>
+                    </ul>
+
+                    <h3>📚 Рекомендації для подальшого вивчення:</h3>
+                    <ul>
+                        <li>Вивчіть ORM (Object-Relational Mapping)</li>
+                        <li>Ознайомтесь з SQLAlchemy</li>
+                        <li>Практикуйтесь з реальними проектами</li>
+                        <li>Вивчіть NoSQL альтернативи</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>🛠️ Практичні поради:</h3>
+                    <div class="info-box">
+                        <strong>✅ Завжди робіть:</strong><br>
+                        • Використовуйте параметризовані запити<br>
+                        • Обробляйте винятки<br>
+                        • Закривайте з'єднання<br>
+                        • Робіть backup важливих даних<br>
+                        • Тестуйте на невеликих обсягах даних
+                    </div>
+
+                    <div class="warning-box">
+                        <strong>❌ Уникайте:</strong><br>
+                        • Конкатенації рядків у SQL<br>
+                        • Забування про commit()<br>
+                        • Ігнорування помилок<br>
+                        • Створення надто багатьох індексів
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 21: Завдання для самостійної роботи -->
+        <div class="slide">
+            <h1>🎓 Завдання для самостійної роботи</h1>
+            
+            <h3>Завдання 1: Бібліотека книг</h3>
+            <div class="info-box">
+                Створіть базу даних для бібліотеки з таблицями: <code>books</code>, <code>authors</code>, <code>borrowers</code>. 
+                Реалізуйте функції для додавання книг, реєстрації позичальників та відстеження видач книг.
+            </div>
+
+            <h3>Завдання 2: Система оцінок</h3>
+            <div class="info-box">
+                Розширте приклад із студентами: додайте таблиці для предметів, викладачів та оцінок. 
+                Створіть звіти: середній бал по студентах, найкращі студенти по предметах.
+            </div>
+
+            <h3>Завдання 3: Інтернет-магазин (міні)</h3>
+            <div class="info-box">
+                Створіть спрощену модель інтернет-магазину: товари, категорії, замовлення, клієнти. 
+                Реалізуйте базові операції CRUD та звіти по продажах.
+            </div>
+
+            <div class="code-block">
+# Шаблон для початку роботи
+import sqlite3
+
+class DatabaseManager:
+    def __init__(self, db_name):
+        self.db_name = db_name
+        self.init_database()
+    
+    def init_database(self):
+        # Ваш код тут
+        pass
+    
+    def create_tables(self):
+        # Створення таблиць
+        pass
+    
+    # Додайте ваші методи тут
+            </div>
+        </div>
+
+        <!-- Слайд 22: Корисні ресурси -->
+        <div class="slide">
+            <h1>📖 Корисні ресурси для вивчення</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h3>📚 Документація:</h3>
+                    <ul>
+                        <li><strong>SQLite.org</strong> - офіційна документація SQLite</li>
+                        <li><strong>Python sqlite3</strong> - документація модуля</li>
+                        <li><strong>SQL Tutorial</strong> - W3Schools, SQLBolt</li>
+                        <li><strong>DB Browser for SQLite</strong> - графічний клієнт</li>
+                    </ul>
+
+                    <h3>🔧 Інструменти розробки:</h3>
+                    <ul>
+                        <li><strong>SQLiteStudio</strong> - потужний GUI клієнт</li>
+                        <li><strong>DBeaver</strong> - універсальний DB клієнт</li>
+                        <li><strong>SQLite Online</strong> - браузерний редактор</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>📝 Приклади проектів для практики:</h3>
+                    <ul>
+                        <li>Особистий щоденник з пошуком</li>
+                        <li>Трекер витрат та доходів</li>
+                        <li>Система управління завданнями</li>
+                        <li>Каталог фільмів/книг</li>
+                        <li>CRM система для малого бізнесу</li>
+                        <li>Блог з коментарями</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong>🎯 Поради щодо практики:</strong><br>
+                        • Почніть з простих проектів<br>
+                        • Поступово ускладнюйте структуру БД<br>
+                        • Експериментуйте з різними запитами<br>
+                        • Вивчайте чужий код та проекти
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Попередній</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Наступний →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        // Ініціалізація демо-бази даних в пам'яті
+        let demoData = [
+            {id: 1, name: 'Олексій Іваненко', age: 20, course: 'Інформатика', email: 'alex@gmail.com'},
+            {id: 2, name: 'Марія Петренко', age: 19, course: 'Математика', email: 'maria@gmail.com'},
+            {id: 3, name: 'Андрій Сидоренко', age: 21, course: 'Фізика', email: 'andrii@gmail.com'}
+        ];
+        let nextId = 4;
+
+        function updateSlideCounter() {
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+        }
+
+        function updateNavButtons() {
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = n;
+            
+            if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+            if (currentSlide < 0) currentSlide = 0;
+            
+            slides[currentSlide].classList.add('active');
+            updateSlideCounter();
+            updateNavButtons();
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Обробка клавіатури
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'Home') showSlide(0);
+            if (e.key === 'End') showSlide(totalSlides - 1);
+        });
+
+        // Демо SQL виконання
+        function executeDemoSQL() {
+            const input = document.getElementById('sqlInput').value.trim();
+            const output = document.getElementById('sqlOutput');
+            
+            try {
+                const result = executeSimpleSQL(input);
+                output.textContent = result;
+            } catch (error) {
+                output.textContent = `Помилка: ${error.message}`;
+                output.style.color = '#e74c3c';
+                setTimeout(() => {
+                    output.style.color = '#ecf0f1';
+                }, 3000);
+            }
+        }
+
+        function executeSimpleSQL(sql) {
+            sql = sql.toLowerCase().trim();
+            
+            if (sql.startsWith('select')) {
+                if (sql.includes('*')) {
+                    return JSON.stringify(demoData, null, 2);
+                } else if (sql.includes('name')) {
+                    return demoData.map(s => s.name).join('\n');
+                } else if (sql.includes('count')) {
+                    return `Кількість записів: ${demoData.length}`;
+                } else {
+                    return JSON.stringify(demoData.slice(0, 2), null, 2);
+                }
+            } else if (sql.startsWith('insert')) {
+                const match = sql.match(/values\s*\(\s*'([^']+)'\s*,\s*(\d+)\s*,\s*'([^']+)'\s*,\s*'([^']+)'\s*\)/);
+                if (match) {
+                    const [, name, age, course, email] = match;
+                    demoData.push({
+                        id: nextId++,
+                        name,
+                        age: parseInt(age),
+                        course,
+                        email
+                    });
+                    return `Додано студента: ${name}`;
+                }
+                return 'Студента додано (демо)';
+            } else if (sql.startsWith('update')) {
+                return 'Дані оновлено (демо)';
+            } else if (sql.startsWith('delete')) {
+                if (demoData.length > 1) {
+                    demoData.pop();
+                    return 'Запис видалено (демо)';
+                }
+                return 'Неможливо видалити всі записи (демо)';
+            } else {
+                return 'Підтримуються: SELECT, INSERT, UPDATE, DELETE';
+            }
+        }
+
+        function resetDemo() {
+            demoData = [
+                {id: 1, name: 'Олексій Іваненко', age: 20, course: 'Інформатика', email: 'alex@gmail.com'},
+                {id: 2, name: 'Марія Петренко', age: 19, course: 'Математика', email: 'maria@gmail.com'},
+                {id: 3, name: 'Андрій Сидоренко', age: 21, course: 'Фізика', email: 'andrii@gmail.com'}
+            ];
+            nextId = 4;
+            document.getElementById('sqlOutput').textContent = 'Дані скинуто до початкового стану';
+        }
+
+        // Ініціалізація
+        updateSlideCounter();
+        updateNavButtons();
+
+        // Автоматичне відтворення презентації (опціонально)
+        let autoPlay = false;
+        function toggleAutoPlay() {
+            autoPlay = !autoPlay;
+            if (autoPlay) {
+                autoPlayInterval = setInterval(() => {
+                    if (currentSlide < totalSlides - 1) {
+                        changeSlide(1);
+                    } else {
+                        autoPlay = false;
+                        clearInterval(autoPlayInterval);
+                    }
+                }, 10000);
+            } else {
+                clearInterval(autoPlayInterval);
+            }
+        }
+
+        // Додаткова навігація для швидкого доступу
+        document.addEventListener('dblclick', function(e) {
+            const rect = e.target.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const width = rect.width;
+            
+            if (x < width / 2) {
+                changeSlide(-1);
+            } else {
+                changeSlide(1);
+            }
+        });
+
+        console.log('🎓 Презентація завантажена! Використовуйте стрілки клавіатури або кнопки для навігації.');
+        console.log('💡 Подвійний клік по слайду: ліва частина - назад, права - вперед');
+    </script>
+</body>
+</html>

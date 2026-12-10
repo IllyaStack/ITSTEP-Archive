@@ -1,0 +1,75 @@
+﻿@model IEnumerable<KarocheRozetka.Models.Producer>
+
+@{
+    ViewData["Title"] = "Виробники";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 style="text-align:center; font-size:90px">@ViewData["Title"]</h1>
+
+@if (User.IsInRole("Admin"))
+{
+    <p style="text-align:center">
+        <a asp-action="Create" class="btn btn-outline-light">Додати виробника</a>
+    </p>
+}
+
+<div class="row">
+    <div class="col-md-12" style="text-align: center">
+        <div id="gallery" class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-3">
+                    <div class="card" style="width: 100%; margin-bottom:10px">
+                        <div class="card-body" style="text-align: center">
+                            <h5 class="card-title">@item.ProducerName</h5>
+                            <div style="margin-top: 15px;">
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning mt-1">Редагувати</a>
+                                }
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary mt-1">Детально</a>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger mt-1">Видалити</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@* 
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ProducerName)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProducerName)
+            </td>
+            <td>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning mt-1">Редагувати</a>
+                    }
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary mt-1">Детально</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger mt-1">Видалити</a>
+                    }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+ *@

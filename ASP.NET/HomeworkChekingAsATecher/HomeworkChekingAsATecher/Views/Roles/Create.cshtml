@@ -1,0 +1,48 @@
+﻿@model string
+
+@{
+	ViewData["Title"] = "Додавання ролі";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="smooth-zoom">
+	@ViewData["Title"]
+</h1>
+
+<hr />
+
+<div asp-validation-summary="All" class="text-danger smooth-zoom">
+
+</div>
+
+<form asp-action="Create" method="post">
+	<div class="form-group">
+		<label for="roleName" class="form-label">Наіменування ролі:</label>
+		<input type="text" id="roleName" name="roleName" value="@Model" 
+			class="form-control" placeholder="Введіть наіменування нової ролі ..." style="width: 30%"/>
+		<br />
+		<button type="submit" class="btn btn-outline-success px-3 smooth-zoom">Створити</button>
+	</div>
+</form>
+
+<p>
+	<a asp-action="Index" class="btn btn-outline-secondary mt-1 smooth-unzoom">Назад до списку</a>
+</p>
+
+<style>
+	.smooth-zoom {
+		transition: transform 0.4s ease;
+	}
+
+		.smooth-zoom:hover {
+			transform: scale(1.1);
+		}
+
+	.smooth-unzoom {
+		transition: transform 0.4s ease;
+	}
+
+		.smooth-unzoom:hover {
+			transform: scale(0.9);
+		}
+</style>

@@ -1,0 +1,117 @@
+﻿@model IEnumerable<HomeworkChekingAsATecher.Models.Teacher>
+
+@{
+    ViewData["Title"] = "Вчителі";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="d-flex justify-content-center align-items-center smooth-zoom">
+    @ViewData["Title"]
+</h1>
+
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-outline-success smooth-zoom
+            d-flex justify-content-center align-items-center">Додати Вчителя</a>
+    </p>
+}
+
+<hr />
+
+<div class="row d-flex justify-content-center align-items-center">
+    <div class="col-md-9" style="padding: 0px 10px">
+        <div id="gallery" class="row justify-content-start">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-3 d-flex justify-content-center smooth-zoom">
+                    <div class="card teacher-card">
+                        <img src="~/@item.ImagePath" class="card-img-top" alt="Фото @item.Name" />
+                        <div class="card-body">
+                            <input type="hidden" class="productId" value="@item.Id" />
+                            <h5 class="card-title">@item.Name</h5>
+                            <h5 class="card-title">@item.Surname</h5>
+                            <div>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm smooth-zoom">Редагувати</a>
+                                }
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary btn-sm smooth-zoom">Детально</a>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm smooth-zoom">Видалити</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        @if (ViewBag.TotalPages > 1)
+        {
+            <nav class="mt-4 d-flex justify-content-center">
+                <ul class="pagination">
+                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                            <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    </div>
+</div>
+
+<style>
+    .teacher-card {
+        width: 100%;
+        max-width: 250px;
+        height: 380px;
+        margin-bottom: 15px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+        .teacher-card img {
+            object-fit: contain;
+            padding: 10px;
+            height: 180px;
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .teacher-card .card-body {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: calc(100% - 190px);
+            padding: 15px;
+        }
+
+        .teacher-card .card-title {
+            margin: 5px 0;
+        }
+
+        .teacher-card .btn {
+            margin-top: 5px;
+        }
+
+    .smooth-zoom {
+        transition: transform 0.4s ease;
+    }
+
+        .smooth-zoom:hover {
+            transform: scale(1.1);
+        }
+
+    .smooth-unzoom {
+        transition: transform 0.4s ease;
+    }
+
+        .smooth-unzoom:hover {
+            transform: scale(0.9);
+        }
+</style>

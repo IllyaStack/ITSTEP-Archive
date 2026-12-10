@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-ChatBot</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 350px;
+        }
+        .btn {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            transition: 0.3s;
+        }
+        .btn:disabled{
+            background: #ccc;
+        }
+        .log{
+            margin-top: 20px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .status{
+            color: navy;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h3>AI Chat Bot</h3>
+        <div id="status" class="status">Натисніть кнопку</div>
+        <button id="go" class="btn">Тут...</button>
+        <div class="log">
+            <p><b>Ви:</b><span id="u">...</span></p>
+            <p><b>Бот:</b><span id="b">Привіт!</span></p>
+        </div>
+    </div>
+    <script>
+        const btn = document.getElementById('go');
+        btn.onclick = async () => {
+            // 1
+            console.log('btn -> Click');
+            btn.disabled = true;
+
+            // 2 
+            const status = document.getElementById('status');
+            status.innerText = 'Слухаю...'
+
+            // 2
+            const result = await fetch('/process', {method: 'POST'});
+            const data = await result.json();
+
+            // 3
+            document.getElementById('u').innerText = data.user;
+            document.getElementById('b').innerText = data.bot;
+            
+            // 4
+            status.innerText = 'Готово';
+            btn.disabled = false;
+        };
+    </script>
+</body>
+</html>

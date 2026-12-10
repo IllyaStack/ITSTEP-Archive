@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+websocket
+groq
+gtts
+aiosqlite
+python-dotenv
+deepgram-sdk

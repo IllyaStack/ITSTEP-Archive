@@ -1,0 +1,55 @@
+﻿@model WebApplicationMain.Models.Status
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Edit</h1>
+
+<h4>Status</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StatusArticle" class="control-label"></label>
+                <input asp-for="StatusArticle" class="form-control" />
+                <span asp-validation-for="StatusArticle" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Stuff" class="control-label"></label>
+                <input asp-for="Stuff" class="form-control" />
+                <span asp-validation-for="Stuff" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PendingPublishing" class="control-label"></label>
+                <input asp-for="PendingPublishing" class="form-control" />
+                <span asp-validation-for="PendingPublishing" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OnModeration" class="control-label"></label>
+                <input asp-for="OnModeration" class="form-control" />
+                <span asp-validation-for="OnModeration" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

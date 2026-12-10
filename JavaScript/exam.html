@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exam</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    class HtmlElement {
+        constructor(tagName = "", tagNameEnd = "", contents = "") {
+            this.tagName = tagName;
+            this.tagNameEnd = tagNameEnd;
+            this.contents = contents;
+            this.attrArray = {};
+            this.arrStyles = {};
+            this.arrTagsInner = [];
+        }
+
+        setAttribute(name, value) {
+            this.attrArray[name] = value;
+        }
+
+        setStyle(name, value) {
+            this.arrStyles[name] = value;
+        }
+
+        addItemToEnd(element) {
+            this.arrTagsInner.push(element);
+        }
+
+        addItemToBegin(element) {
+            this.arrTagsInner.unshift(element);
+        }
+
+        getHTML() {
+            let attrString = Object.entries(this.attrArray)
+                .map(([key, value]) => `${key}="${value}"`)
+                .join(" ");
+
+            let styleString = Object.entries(this.arrStyles)
+                .map(([key, value]) => `${key}:${value};`)
+                .join(" ");
+
+            let openTag = this.tagName ? `<${this.tagName} ${attrString} style="${styleString}">` : "";
+            let closeTag = this.tagName ? `</${this.tagName}>` : "";
+            let selfClosingTag = this.tagNameEnd ? `<${this.tagNameEnd} ${attrString} style="${styleString}" />` : "";
+
+            let innerHTML = this.arrTagsInner.map(tag => tag.getHTML()).join("");
+
+            return this.tagName ? `${openTag}${this.contents}${innerHTML}${closeTag}` : selfClosingTag;
+        }
+    }
+
+    // Створюємо головний контейнер
+    let wrapper = new HtmlElement("div");
+    wrapper.setAttribute("id", "wrapper");
+    wrapper.setStyle("display", "flex");
+
+    // Перший блок (HTML)
+    let div1 = new HtmlElement("div");
+    div1.setStyle("width", "300px");
+    div1.setStyle("margin", "10px");
+
+    let h3_1 = new HtmlElement("h3", "", "HTML");
+    h3_1.setStyle("color", "red");
+
+    let p1 = new HtmlElement("p", "", "Hyper Text Markup Language");
+    p1.setStyle("color", "blue");
+
+    div1.addItemToEnd(h3_1);
+    div1.addItemToEnd(p1);
+
+    // Другий блок (CSS)
+    let div2 = new HtmlElement("div");
+    div2.setStyle("width", "300px");
+    div2.setStyle("margin", "10px");
+
+    let h3_2 = new HtmlElement("h3", "", "CSS");
+    h3_2.setStyle("color", "green");
+
+    let p2 = new HtmlElement("p", "", "Cascade Style Sheets");
+    p2.setStyle("color", "yellow");
+
+    div2.addItemToEnd(h3_2);
+    div2.addItemToEnd(p2);
+
+    // Додаємо вкладені блоки в головний контейнер
+    wrapper.addItemToEnd(div1);
+    wrapper.addItemToEnd(div2);
+
+    // Виводимо HTML-код на сторінку
+    document.write(wrapper.getHTML());
+</script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+﻿@model KarocheRozetka.Models.Order
+
+@{
+    ViewData["Title"] = "Створення замовлення";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h4>Ось так буде виглядати чек:</h4>
+<div class="col-md-9" style="padding: 15px; border: 1px solid silver">
+    <h2 style="text-align:center;">Повідомлення про замовлення товару</h2>
+    <h3>Ви @DateTime.Now зробили замовлення на сайті: КарочеРозетка</h3>
+</div>
+<hr />
+
+<h4>Параметри замовлення</h4>
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="PersonName" class="control-label mt-2"></label>
+                <input asp-for="PersonName" class="form-control" placeholder="Введіть ім'я для зв'язку"/>
+                <span asp-validation-for="PersonName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PhoneNo" class="control-label mt-2"></label>
+                <input asp-for="PhoneNo" class="form-control" placeholder="Введіть телефон для зв'язку" />
+                <span asp-validation-for="PhoneNo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label mt-2"></label>
+                <input asp-for="Email" class="form-control" placeholder="Введіть ел.пошту для зв'язку" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Address" class="control-label mt-2"></label>
+                <input asp-for="Address" class="form-control" placeholder="Введіть адресу для зв'язку" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <input type="hidden" name="data" value="@ViewBag.Data"/>
+            <div class="form-group mt-3">
+                <input type="submit" value="Відправити" class="btn btn-primary mt-1" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-controller="CartItems" asp-action="Index" class="btn btn-outline-secondary mt-1">Назад до списку</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

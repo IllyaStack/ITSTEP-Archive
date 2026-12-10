@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "Головна Сторінка";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var user = User.Identity?.Name ?? "Користувач";
+}
+
+<section class="text-center py-5 bg-light smooth-zoom mt-3">
+    <div class="container">
+        <h1 class="display-4 mb-3">Ласкаво просимо на нашу освітню платформу!</h1>
+        <p class="lead mb-4">
+            Задавайте домашні завдання, перевіряйте роботи учнів та керуйте освітнім процесом у зручному онлайн-середовищі.
+            Учні можуть легко переглядати завдання, здавати роботи вчасно та бути завжди в курсі своїх оцінок.
+        </p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 smooth-zoom">Навігація по платформі</h2>
+        <div class="row text-center">
+            <div class="col-md-4 mb-4 smooth-zoom">
+                <div class="card h-100 shadow rounded-3">
+                    <div class="card-body">
+                        <h5 class="card-title">📚 Предмети</h5>
+                        <p class="card-text">Переглядайте предмети, додавайте нові та редагуйте існуючі.</p>
+                        <a href="@Url.Action("Index", "Categories")" class="btn btn-outline-primary smooth-zoom">Перейти</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4 smooth-zoom">
+                <div class="card h-100 shadow rounded-3">
+                    <div class="card-body">
+                        <h5 class="card-title">👩‍🎓 Учні</h5>
+                        <p class="card-text">Керуйте учнями, переглядайте їхні завдання та результати.</p>
+                        <a href="@Url.Action("Index", "Students")" class="btn btn-outline-primary smooth-zoom">Перейти</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4 smooth-zoom">
+                <div class="card h-100 shadow rounded-3">
+                    <div class="card-body">
+                        <h5 class="card-title">👨‍🏫 Вчителі</h5>
+                        <p class="card-text">Додавайте, редагуйте та переглядайте профілі вчителів.</p>
+                        <a href="@Url.Action("Index", "Teachers")" class="btn btn-outline-primary smooth-zoom">Перейти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row text-center mt-4">
+            <div class="col-md-4 mb-4 smooth-zoom">
+                <div class="card h-100 shadow rounded-3">
+                    <div class="card-body">
+                        <h5 class="card-title">ℹ️ Про нас</h5>
+                        <p class="card-text">Дізнайтесь більше про нашу місію та команду.</p>
+                        <a href="@Url.Action("About", "Home")" class="btn btn-outline-secondary smooth-zoom">Детальніше</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4 smooth-zoom">
+                <div class="card h-100 shadow rounded-3">
+                    <div class="card-body">
+                        <h5 class="card-title">📞 Контакти</h5>
+                        <p class="card-text">Зв’яжіться з нами, якщо маєте запитання або пропозиції.</p>
+                        <a href="@Url.Action("Contacts", "Home")" class="btn btn-outline-secondary smooth-zoom">Написати</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4 smooth-zoom">
+                <div class="card h-100 shadow rounded-3">
+                    <div class="card-body">
+                        <h5 class="card-title">🔒 Конфіденційність</h5>
+                        <p class="card-text">Політика конфіденційності користувачів та обробки даних.</p>
+                        <a href="@Url.Action("Privacy", "Home")" class="btn btn-outline-secondary smooth-zoom">Переглянути</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .smooth-zoom {
+        transition: transform 0.4s ease;
+    }
+
+        .smooth-zoom:hover {
+            transform: scale(1.1);
+        }
+
+    .smooth-unzoom {
+        transition: transform 0.4s ease;
+    }
+
+        .smooth-unzoom:hover {
+            transform: scale(0.9);
+        }
+</style>

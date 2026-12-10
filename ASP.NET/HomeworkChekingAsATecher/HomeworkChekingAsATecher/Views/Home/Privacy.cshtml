@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Політика Конфіденційності";
+}
+<div class="container mt-5">
+    <h1 class="text-success mb-4 smooth-zoom">@ViewData["Title"]</h1>
+
+    <p class="smooth-zoom">Ми поважаємо ваше право на приватність. Нижче описано, яку інформацію ми збираємо та як ми її використовуємо.</p>
+
+    <h4 class="mt-4 smooth-zoom">Що ми збираємо</h4>
+    <ul class =" smooth-zoom">
+        <li>Ім’я та електронну пошту при реєстрації</li>
+        <li>Інформацію про домашні завдання (відправлені, отримані, переглянуті)</li>
+        <li>Дії користувача в межах платформи для аналітики (анонімізовано)</li>
+    </ul>
+
+    <h4 class="mt-4 smooth-zoom">Як ми використовуємо ці дані</h4>
+    <ul class=" smooth-zoom">
+        <li>Щоб покращити зручність і функціональність платформи</li>
+        <li>Щоб надсилати важливі сповіщення</li>
+        <li>Щоб забезпечити безпеку та відповідність умовам користування</li>
+    </ul>
+
+    <h4 class="mt-4 smooth-zoom">Ми НЕ:</h4>
+    <ul class=" smooth-zoom">
+        <li>Не передаємо ваші особисті дані третім сторонам</li>
+        <li>Не використовуємо ваші дані для реклами</li>
+    </ul>
+
+    <p class="mt-4">Ваші дані захищені. Ви завжди можете звернутися до нас із питанням щодо змін або видалення вашої інформації.</p>
+
+    <p class="text-muted mt-5">Останнє оновлення: @DateTime.Now.ToShortDateString()</p>
+</div>
+
+<style>
+    .smooth-zoom {
+        transition: transform 0.4s ease;
+    }
+
+        .smooth-zoom:hover {
+            transform: scale(1.1);
+        }
+
+    .smooth-unzoom {
+        transition: transform 0.4s ease;
+    }
+
+        .smooth-unzoom:hover {
+            transform: scale(0.9);
+        }
+</style>

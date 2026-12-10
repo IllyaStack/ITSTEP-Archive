@@ -1,0 +1,90 @@
+﻿@model WebApplicationMain.ViewModels.ArticlesViewModel
+
+@{
+    ViewData["Title"] = "Новини";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 style="color:aquamarine">@ViewData["Title"]</h1>
+
+<p>
+    @if (User.IsInRole("Admin")) {
+        <a asp-action="Create" class="btn btn-warning">Додати новину</a>
+    }
+</p>
+
+<form method="get">
+    <div class="form-inline form-group">
+        <label class="control-label mb-1" style="font-weight: bold; color:aquamarine">Категорія:</label>
+        &nbsp;&nbsp;
+        <select name="categoryId" class="form-control mb-2" asp-items="Model.Categories" style="width:300px"></select>
+        &nbsp;&nbsp;&nbsp;
+        <input type="submit" value="Обрати" class="btn btn-primary mt-2" style="width:120px"/>
+    </div>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Title
+            </th>
+            <th>
+                Description
+            </th>
+            <th>
+                Content
+            </th>
+            <th>
+                PublishDate
+            </th>
+            <th>
+                PublishTime
+            </th>
+            <th>
+                ImagePath
+            </th>
+            <th>
+                StatusId
+            </th>
+            <th>
+                Category
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Articles!) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Content)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PublishDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PublishTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ImagePath)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StatusId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Category.Description)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

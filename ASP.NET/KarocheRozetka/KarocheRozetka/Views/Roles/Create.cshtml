@@ -1,0 +1,30 @@
+﻿@model string
+
+@{
+	ViewData["Title"] = "Додавання ролі";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>
+	@ViewData["Title"]
+</h1>
+
+<hr />
+
+<div asp-validation-summary="All" class="text-danger">
+
+</div>
+
+<form asp-action="Create" method="post">
+	<div class="form-group">
+		<label for="roleName" class="form-label">Наіменування ролі:</label>
+		<input type="text" id="roleName" name="roleName" value="@Model" 
+			class="form-control" placeholder="Введіть наіменування нової ролі ..." style="width: 30%"/>
+		<br />
+		<button type="submit" class="btn btn-outline-success px-3">Створити</button>
+	</div>
+</form>
+
+<p>
+	<a asp-action="Index" class="btn btn-outline-secondary mt-1">Назад до списку</a>
+</p>

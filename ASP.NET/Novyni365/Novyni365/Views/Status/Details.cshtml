@@ -1,0 +1,25 @@
+﻿@model Novyni365.Models.Status
+
+@{
+    ViewData["Title"] = "Детально";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 style="color: wheat">@ViewData["Title"]</h1>
+
+<div>
+    <h4>Статус</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+    </dl>
+</div>
+<div class="mt-1">
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Редагувати</a> |
+    <a asp-action="Index" class="btn btn-primary">Назад до списку</a>
+</div>

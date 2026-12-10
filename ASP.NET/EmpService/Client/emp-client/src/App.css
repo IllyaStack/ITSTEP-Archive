@@ -1,0 +1,17 @@
+.App{
+  text-align: center;
+  padding: 30px 10%;
+  
+}
+
+.Header > h3{
+    color: green;
+}
+
+.Footer >h6{
+    color: gray;
+}
+
+.EmpList{
+  min-height: 80vh;
+}

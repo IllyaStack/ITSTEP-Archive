@@ -1,0 +1,9 @@
+https://www.djangoproject.com/
+
+https://uk.wikipedia.org/wiki/Django
+
+https://w3schoolsua.github.io/django/index.html#gsc.tab=0
+
+https://www.geeksforgeeks.org/python/django-tutorial/
+
+https://www.tutorialspoint.com/django/index.htm

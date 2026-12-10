@@ -1,0 +1,143 @@
+﻿@model IEnumerable<RainTrails.Models.CartItem>
+
+@{
+    ViewData["Title"] = " Управління кошиком";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Назва квитка</th>
+            <th>Ціна товару</th>
+            <th>ID</th>
+            <th>Кількість</th>
+            <th>Вибір товарів</th>
+            <th>Управління</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Ticket!.Title</td>
+                <td class="price_cell">@item.Ticket!.Price</td>
+                <td class="id_cell">@item.Ticket.Id</td>
+                <td class="quantity_cell">1</td>
+                <td>
+                    <input type="checkbox" class="check-box" checked />
+                    &nbsp;
+                    <span style="color:green">Придбати зараз</span>
+                </td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm mt-1">Видалити</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+
+<div id="info-panel">
+    <h5>Підсумкова інформація:</h5>
+    <hr />
+    <h6>
+        Кількість товарів у кошику:
+        <span id="cart-count" style="color:green">@ViewBag.Count шт.</span>
+    </h6>
+    <h6>
+        Загальна вартість товарів:
+        <span id="cart-total" style="color:red">@ViewBag.Total €.</span>
+    </h6>
+    <hr />
+    <p>
+        <a id="to-order" href="/Orders/Create?data=0" class="btn btn-outline-success">
+            Перейти до замовлення
+        </a>
+    </p>
+    <a asp-controller="Tickets" asp-action="Index" class="btn btn-outline-secondary mt-1">Назад до списку</a>
+</div>
+
+<style>
+    tbody td {
+        vertical-align: middle;
+    }
+
+    #info-panel {
+        text-align: center;
+        border: 1px solid silver;
+        border-radius: 15px;
+        padding: 20px;
+        width: 400px;
+        margin: 15px auto;
+        margin-top: 30px;
+    }
+
+        #info-panel > h5 {
+            color: green;
+            font-weight: bold;
+        }
+</style>
+
+@section Scripts
+{
+    <script>
+        function doCalculate (){
+            // 1
+            let checkedCells = $('.check-box:checked')
+            let totalPrice = 0.0;
+            let selectIdList = '';
+
+            // 2
+            for (let cell of checkedCells){
+                let parentRow = $(cell).parent().parent();
+                let currentPrice = $(parentRow).find('td.price_cell').text();
+                // ->
+                totalPrice += parseFloat(currentPrice);
+                let currentId = $(parentRow).find('td.id_cell').text();
+                selectIdList += currentId + ',';
+            }
+
+            // 3
+            $('#cart-count').text(checkedCells.length+' шт.');
+            $('#cart-total').text(totalPrice +' €.');
+            let transitString = selectIdList + totalPrice;
+            $('#to-order').attr('href', `/Orders/Create?data=${transitString}`);
+
+            // 4
+            if (totalPrice == 0)
+            {
+                $('#to-order').fadeOut(1000);
+            } else{
+                $('#to-order').fadeIn(1000);
+            }
+        }
+
+        $(document).ready(()=>{
+            // 1
+            console.log('CartItems -> Start');
+            doCalculate();
+
+            // 2
+            $('.check-box').click((event) =>{
+                let item = $(event.target);
+                let status = item.prop('checked');
+                let caption = $(item).next();
+                // ->
+                if (status === true){
+                    caption.text('Придбати зараз');
+                    caption.css('color', 'green');
+                }else{
+                    caption.text('Придбати потім');
+                    caption.css('color', 'red');
+                }
+                // ->
+                doCalculate();
+            });
+        });
+
+    </script>
+}

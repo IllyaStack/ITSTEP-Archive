@@ -1,0 +1,95 @@
+{% extends '_layouts/base.html'%}
+
+{% block content %}
+
+<div class="section">
+	<!-- container -->
+	<div class="container">
+		<!-- row -->
+		<div class="row">
+			<!-- ------------------------------------------------------------ -->
+			<!-- news -->
+			<div id="product" class="row">
+                {% for n in news %}
+					<!-- news -->
+					<div class="col-md-4 col-xs-6">
+					    <div class="product">
+					    	<div class="news-img">
+					    		<img src="/media/{{ n.photo }}" style="width: 100%;" alt="{{ n.name }}">
+					    	</div>
+					    	<div class="product-body">
+					    		<p class="product-category">{{ n.category }}</p>
+					    		<h3 class="product-name"><a href="#">{{ n.name }}</a></h3>
+					    		<div class="product-btn">
+					    			<a id="news-btn" href="/news/details/{{ n.id }}/" class="quick-view btn btn-success">швидкий перегляд</a>
+					    		</div>
+					    	</div>
+					    </div>
+					</div>
+					<!-- /news -->
+                {% endfor %}
+			</div>
+			<!-- /news -->
+
+			<!-- ------------------------------------------------------------ -->
+
+            <!-- store bottom filter -->
+			<div class="pagination">
+                    {% if news.has_previous %}
+						<a href="?page={{ news.previous_page_number }}
+                    	        {% if selected_category_id %}&category={{ selected_category_id }}{% endif %}
+                    	        {% if selected_news_id %}&producer={{ selected_news_id }}{% endif %}">
+                    	        Попередня
+						</a>
+                    {% else %}
+						<span class="disabled">Попередня</span>
+                    {% endif %}
+                    	<span class="current-page">
+                    	    Сторінка {{ news.number }} з {{ news.paginator.num_pages }}
+						</span>
+                    {% if news.has_next %}
+						<a href="?page={{ news.next_page_number }}
+                    	        {% if selected_category_id %}&category={{ selected_category_id }}{% endif %}
+                    	        {% if selected_news_id %}&producer={{ selected_news_id }}{% endif %}">
+                    	        Наступна
+						</a>
+                    {% else %}
+						<span class="disabled">Наступна</span>
+                    {% endif %}
+			</div>
+			<!-- /store bottom filter -->
+		</div>
+		<!-- /row -->
+	</div>
+	<!-- /container -->
+</div>
+<style>
+    .pagination {
+        margin-top: 20px;
+        text-align: center;
+    }
+ 
+    .pagination a,
+    .pagination span {
+        display: inline-block;
+        padding: 8px 12px;
+        margin: 0 5px;
+        border: 1px solid #ddd;
+        text-decoration: none;
+        color: #007bff;
+        border-radius: 4px;
+    }
+ 
+    .pagination .current-page {
+        background-color: #007bff;
+        color: white;
+        border-color: #007bff;
+    }
+ 
+    .pagination .disabled {
+        color: #ccc;
+        pointer-events: none;
+        cursor: default;
+    }
+</style>
+{% endblock content %}

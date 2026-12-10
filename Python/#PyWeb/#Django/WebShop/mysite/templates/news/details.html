@@ -1,0 +1,47 @@
+{% extends '_layouts/base.html'%}
+
+{% block content %}
+
+<div class="section">
+	<!-- container -->
+	<div class="container">
+		<!-- row -->
+		<div class="row">
+			<!-- ------------------------------------------------------------ -->
+            <div class="news-disription">
+                <div class="form-group">
+                    <h3>Назва Новини:</h3>
+                    <p>{{ news_item.name }}</p>
+                    <h4>Опис Новини:</h4>
+                    <p>{{ news_item.about }}</p>
+                    <h4>Категорія Новини:</h4>
+                    <p>{{ news_item.category }} новини</p>
+                    <h4>Фотографія Новини:</h4>
+                    <img src="/media/{{ news_item.photo }}" alt="{{ news_item.name }}"
+                        style="width: 100%;">
+                    <p style="margin-top: 10px;"><a href="/news" class="btn btn-primary">Назад</a></p>
+                </div>
+            </div>
+			<!-- ------------------------------------------------------------ -->
+		</div>
+		<!-- /row -->
+	</div>
+	<!-- /container -->
+</div>
+<style>
+    .form-group{
+        text-align: center;
+    }
+    .news-disription{
+        text-align: center;
+        width: 400px;
+        border: 1px solid silver;
+        border-radius: 15px;
+        background: whitesmoke;
+        padding: 25px 40px;
+        box-shadow: 10px 10px 30px silver;
+        margin: auto;
+    }
+
+</style>
+{% endblock content %}

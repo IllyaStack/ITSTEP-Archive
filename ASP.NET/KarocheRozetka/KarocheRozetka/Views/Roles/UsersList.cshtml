@@ -1,0 +1,27 @@
+﻿@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+
+@{
+	ViewData["Title"] = "Список Користувачів";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>
+	@ViewData["Title"]
+</h1>
+
+<hr />
+
+<table class="table table-striped" style="width:50%">
+	@foreach (var user in Model)
+	{
+		<tr>
+			<td>@user.Email</td>
+			<td>
+				<a asp-action="Edit" asp-route-userId="@user.Id"
+					class="btn btn-warning px-3">
+					Редагування прав користувача
+				</a>
+			</td>
+		</tr>
+	}
+</table>

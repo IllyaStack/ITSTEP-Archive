@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Про Нас";
+}
+<h1 class="smooth-zoom">@ViewData["Title"]</h1>
+
+<div class="container mt-5">
+    <h1 class="text-success mb-4 smooth-zoom">Хто ми?</h1>
+    <p class="smooth-zoom">Ми — сучасна освітня платформа, створена для того, щоб зробити процес навчання простішим, зручнішим і ефективнішим для всіх учасників — від учня до викладача.</p>
+
+    <div class="row mt-4">
+        <div class="col-md-4 smooth-zoom">
+            <h4>🎓 Для студентів</h4>
+            <p>Легко отримуй, переглядай та організовуй домашні завдання. Наш інтерфейс допомагає керувати часом, тримати фокус і не втрачати дедлайни.</p>
+        </div>
+        <div class="col-md-4 smooth-zoom">
+            <h4>👨‍🏫 Для викладачів</h4>
+            <p>Швидко створюй домашки, перевіряй відповіді, залишай коментарі та відстежуй прогрес. Все в одному місці — без паперової тяганини.</p>
+        </div>
+        <div class="col-md-4 smooth-zoom">  
+            <h4>👀 Для гостей</h4>
+            <p>Хочеш просто подивитись? Без проблем. Ми відкриті до всіх, хто цікавиться сучасною освітою.</p>
+        </div>
+    </div>
+
+    <hr class="my-5" />
+</div>
+
+<style>
+    .smooth-zoom {
+        transition: transform 0.4s ease;
+    }
+
+        .smooth-zoom:hover {
+            transform: scale(1.1);
+        }
+
+    .smooth-unzoom {
+        transition: transform 0.4s ease;
+    }
+
+        .smooth-unzoom:hover {
+            transform: scale(0.9);
+        }
+</style>

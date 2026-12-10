@@ -1,0 +1,40 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model KarocheRozetka.ViewModels.ChangeRoleViewModel
+
+@{
+	ViewData["Title"] = "Редагування прав користувача";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>
+	@ViewData["Title"]
+</h1>
+
+<h4>
+	Користувач:
+	<span style="color:red;">@Model.UserEmail</span>
+</h4>
+
+<hr />
+
+<form asp-action="Edit" method="post" style="text-align:left;">
+	<input type="hidden" name="userId" value="@Model.UserId"/>
+	<div class="form-group">
+		@foreach (IdentityRole role in Model.AllRoles!)
+		{
+			<input type="checkbox" name="roles" value="@role.Name" 
+				@(Model.UserRoles!.Contains(role.Name!) ? "checked=\"checked\"" : "")/>
+			<span>&nbsp;</span>
+			@role.Name
+
+			<br />
+		}
+	</div>
+	<p class="mt-4">
+		<button type="submit" class="btn btn-outline-success px-3">Відредагувати</button>
+	</p>
+</form>
+
+<p>
+	<a asp-action="UsersList" class="btn btn-outline-secondary mt-1">Назад до списку</a>
+</p>

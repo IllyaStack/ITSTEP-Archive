@@ -1,0 +1,9 @@
+streamlit
+langchain
+langchain-openai
+langchain-community
+pypfd
+faiss-cpu
+sentence-transformers
+youtube-transcript-api
+pytube

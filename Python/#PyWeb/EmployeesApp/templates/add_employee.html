@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}
+    Додавання співробітника
+{% endblock %}
+
+{% block content %}
+    <h2>Сторінка додавання співробітника</h2>
+    <form method="post" action="{{ url_for('add_employee') }} ">
+        <div class="mb-2">
+            <label for="first_name" class="form-label">Ім'я:</label>
+            <input type="text" class="form-control" id="first_name" name="first_name" required>
+        </div>
+        <div class="mb-2">
+            <label for="last_name" class="form-label">Прізвище:</label>
+            <input type="text" class="form-control" id="last_name" name="last_name" required>
+        </div>
+        <div class="mb-2">
+            <label for="birthday" class="form-label">Дата народження:</label>
+            <input type="date" class="form-control" id="birthday" name="birthday" required>
+        </div>
+        <div class="mb-2">
+            <label for="email" class="form-label">E-Mail:</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+        <div class="mb-2">
+            <label for="phone" class="form-label">Номер телефону:</label>
+            <input type="text" class="form-control" id="phone" name="phone" required>
+        </div>
+        <div class="mb-2">
+            <label for="department_id" class="form-label">Відділ:</label>
+            <select class="form-select" name="department_id" id="department_id">
+                {% for dep in departments %}
+                    <option value="{{ dep.id }}">{{ dep.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-2">
+            <label for="position_id" class="form-label">Відділ:</label>
+            <select class="form-select" name="position_id" id="position_id">
+                {% for pos in positions %}
+                    <option value="{{ pos.id }}">{{ pos.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </form>
+    <style>
+        form{
+            width: 400px;
+            border: 1px solid silver;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px auto;
+        }
+    </style>
+{% endblock %}

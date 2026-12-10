@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<!-- saved from url=(0534)https://d1ysz50cxb9zwl.cloudfront.net/aSkovfV-5l07HN0NtpCN2di67zCo75nZjWl_TCRoyaMY6Y0KRlxaMl_e21k6c1Ww/by/36124102/as/file.html?Expires=1757355666&Signature=GfCRCTnj4teg1xZeqUG9lC7gKuMHfFhE1Aorn9TluRKBkeaFjRnzk6A016HvZkbf3MKSfZ2oSiEXRaLuI6ULbPruKWM5jGoo1F56ue4bWUWH~tHML98Ou2ED8hA6ZrSM4oBqkx6wM2p0~xz8o7sWJF6GvdlQesVwkLgicxbGSkbV9qE09PbTr5k7qQetEa~LjqBy7b73lcmEgKJrVZalV3qRCccIHKatv8rKrvZztPy87JnDZmQLt8mdABlDAKqkbXqf0jfpTFVK8iETWCieVtfAHpPoNlfnJ5z7lrpo56mH7VLWTIhLUMPOFiL2zh~rhgIPOfcLQMpFvMrfJj0cvw__&Key-Pair-Id=APKAJAERRT46LD6FN4NA -->
+<html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLAlchemy ORM та Flask-SQLAlchemy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            padding: 40px;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideIn 0.8s ease-out forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        @keyframes slideIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .slide:nth-child(2) { animation-delay: 0.2s; }
+        .slide:nth-child(3) { animation-delay: 0.4s; }
+        .slide:nth-child(4) { animation-delay: 0.6s; }
+        .slide:nth-child(5) { animation-delay: 0.8s; }
+        .slide:nth-child(6) { animation-delay: 1.0s; }
+        .slide:nth-child(7) { animation-delay: 1.2s; }
+        .slide:nth-child(8) { animation-delay: 1.4s; }
+
+        h1 {
+            color: #667eea;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+            padding-left: 20px;
+        }
+
+        h3 {
+            color: #555;
+            font-size: 1.8rem;
+            margin: 25px 0 15px 0;
+            position: relative;
+        }
+
+        h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #667eea;
+            border-radius: 2px;
+        }
+
+        p, li {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        ul {
+            padding-left: 30px;
+            margin: 20px 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        li::marker {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            position: relative;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .code-block:hover {
+            transform: translateY(-2px);
+        }
+
+        .code-block::before {
+            content: '💻 Код';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .keyword { color: #f7fafc; font-weight: bold; }
+        .string { color: #68d391; }
+        .comment { color: #a0aec0; font-style: italic; }
+        .function { color: #63b3ed; }
+        .number { color: #f6ad55; }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 50%;
+            font-size: 20px;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .pros, .cons {
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .pros {
+            background: linear-gradient(135deg, #48bb7820, #38a16920);
+            border-left: 5px solid #48bb78;
+        }
+
+        .cons {
+            background: linear-gradient(135deg, #f5656520, #e5383b20);
+            border-left: 5px solid #f56565;
+        }
+
+        .example-container {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid #e2e8f0;
+        }
+
+        .title-slide {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+        }
+
+        .title-slide h1 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .author-info {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 1001;
+            transition: width 0.3s ease;
+        }
+
+        .table-comparison {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .table-comparison th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .table-comparison td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table-comparison tr:nth-child(even) {
+            background: #f7fafc;
+        }
+
+        @media (max-width: 768px) {
+            .presentation-container {
+                padding: 10px;
+            }
+            
+            .slide {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.5rem; }
+            
+            .pros-cons {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .code-block {
+                font-size: 12px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="presentation-container">
+        <!-- Титульний слайд -->
+        <div class="slide title-slide">
+            <h1>SQLAlchemy ORM та Flask-SQLAlchemy</h1>
+            <p class="subtitle">Курс для студентів 3 курсу</p>
+            <div class="author-info">
+                <p><strong>Тема:</strong> Об'єктно-реляційне відображення в Python</p>
+                <p><strong>База даних:</strong> SQLite</p>
+            </div>
+        </div>
+
+        <!-- Слайд 1: Що таке ORM -->
+        <div class="slide">
+            <h2>🔍 Що таке ORM?</h2>
+            
+            <div class="highlight-box">
+                <h3>Object-Relational Mapping (ORM)</h3>
+                <p><strong>ORM</strong> - це техніка програмування, яка дозволяє працювати з базою даних, використовуючи об'єктно-орієнтований підхід замість SQL-запитів.</p>
+            </div>
+
+            <h3>Основні концепції:</h3>
+            <ul>
+                <li><strong>Таблиці</strong> → <strong>Класи</strong></li>
+                <li><strong>Рядки</strong> → <strong>Об'єкти</strong></li>
+                <li><strong>Стовпці</strong> → <strong>Атрибути</strong></li>
+                <li><strong>Зв'язки</strong> → <strong>Асоціації між класами</strong></li>
+            </ul>
+
+            <div class="pros-cons">
+                <div class="pros">
+                    <h3>✅ Переваги ORM:</h3>
+                    <ul>
+                        <li>Об'єктно-орієнтований підхід</li>
+                        <li>Безпека від SQL-ін'єкцій</li>
+                        <li>Портованість між СУБД</li>
+                        <li>Автоматичне створення таблиць</li>
+                    </ul>
+                </div>
+                <div class="cons">
+                    <h3>❌ Недоліки ORM:</h3>
+                    <ul>
+                        <li>Додаткова складність</li>
+                        <li>Можлива втрата продуктивності</li>
+                        <li>Менший контроль над SQL</li>
+                        <li>Крива навчання</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 2: Що таке SQLAlchemy -->
+        <div class="slide">
+            <h2>⚙️ Що таке SQLAlchemy?</h2>
+            
+            <div class="highlight-box">
+                <p><strong>SQLAlchemy</strong> - це найпопулярніший ORM для Python, який надає потужний та гнучкий інструментарій для роботи з базами даних.</p>
+            </div>
+
+            <h3>Архітектура SQLAlchemy:</h3>
+            <table class="table-comparison">
+                <thead>
+                    <tr>
+                        <th>Рівень</th>
+                        <th>Опис</th>
+                        <th>Компоненти</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ORM</strong></td>
+                        <td>Високорівневий API</td>
+                        <td>Моделі, Сесії, Query</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Core</strong></td>
+                        <td>Низькорівневий API</td>
+                        <td>Engine, Connection, MetaData</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DBAPI</strong></td>
+                        <td>Драйвери БД</td>
+                        <td>sqlite3, psycopg2, MySQL-python</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="code-block">
+<span class="comment"># Установка SQLAlchemy</span>
+<span class="keyword">pip install</span> <span class="string">SQLAlchemy</span>
+
+<span class="comment"># Базовий приклад підключення</span>
+<span class="keyword">from</span> <span class="function">sqlalchemy</span> <span class="keyword">import</span> create_engine
+
+<span class="comment"># Створення движка для SQLite</span>
+engine = create_engine(<span class="string">'sqlite:///example.db'</span>)
+            </div>
+        </div>
+
+        <!-- Слайд 3: Основні компоненти SQLAlchemy -->
+        <div class="slide">
+            <h2>🧩 Основні компоненти SQLAlchemy</h2>
+
+            <div class="example-container">
+                <h3>1. Engine (Движок)</h3>
+                <p>Точка входу для всіх операцій з БД. Керує з'єднаннями та транзакціями.</p>
+                
+                <div class="code-block">
+<span class="keyword">from</span> <span class="function">sqlalchemy</span> <span class="keyword">import</span> create_engine
+
+<span class="comment"># Для SQLite</span>
+engine = create_engine(<span class="string">'sqlite:///university.db'</span>, echo=<span class="keyword">True</span>)
+
+<span class="comment"># echo=True - показує всі SQL-запити в консолі</span>
+                </div>
+            </div>
+
+            <div class="example-container">
+                <h3>2. Session (Сесія)</h3>
+                <p>Керує операціями з базою даних та відслідковує зміни об'єктів.</p>
+                
+                <div class="code-block">
+<span class="keyword">from</span> <span class="function">sqlalchemy.orm</span> <span class="keyword">import</span> sessionmaker
+
+<span class="comment"># Створення фабрики сесій</span>
+Session = sessionmaker(bind=engine)
+session = Session()
+
+<span class="comment"># Альтернативний спосіб (SQLAlchemy 1.4+)</span>
+<span class="keyword">from</span> <span class="function">sqlalchemy.orm</span> <span class="keyword">import</span> Session
+<span class="keyword">with</span> Session(engine) <span class="keyword">as</span> session:
+    <span class="comment"># Робота з базою даних</span>
+    <span class="keyword">pass</span>
+                </div>
+            </div>
+
+            <div class="example-container">
+                <h3>3. Declarative Base</h3>
+                <p>Базовий клас для всіх моделей ORM.</p>
+                
+                <div class="code-block">
+<span class="keyword">from</span> <span class="function">sqlalchemy.ext.declarative</span> <span class="keyword">import</span> declarative_base
+
+<span class="comment"># Створення базового класу</span>
+Base = declarative_base()
+
+<span class="comment"># Всі моделі наслідуються від Base</span>
+<span class="keyword">class</span> <span class="function">Student</span>(Base):
+    __tablename__ = <span class="string">'students'</span>
+    <span class="comment"># Опис моделі...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 4: Створення моделей -->
+        <div class="slide">
+            <h2>📊 Створення моделей даних</h2>
+
+            <div class="example-container">
+                <h3>Базова модель Student</h3>
+                
+                <div class="code-block">
+<span class="keyword">from</span> <span class="function">sqlalchemy</span> <span class="keyword">import</span> Column, Integer, String, DateTime, Boolean
+<span class="keyword">from</span> <span class="function">sqlalchemy.ext.declarative</span> <span class="keyword">import</span> declarative_base
+<span class="keyword">from</span> <span class="function">datetime</span> <span class="keyword">import</span> datetime
+
+Base = declarative_base()
+
+<span class="keyword">class</span> <span class="function">Student</span>(Base):
+    __tablename__ = <span class="string">'students'</span>
+    
+    <span class="comment"># Первинний ключ</span>
+    id = Column(Integer, primary_key=<span class="keyword">True</span>)
+    
+    <span class="comment"># Основні поля</span>
+    first_name = Column(String(<span class="number">50</span>), nullable=<span class="keyword">False</span>)
+    last_name = Column(String(<span class="number">50</span>), nullable=<span class="keyword">False</span>)
+    email = Column(String(<span class="number">100</span>), unique=<span class="keyword">True</span>, nullable=<span class="keyword">False</span>)
+    age = Column(Integer)
+    is_active = Column(Boolean, default=<span class="keyword">True</span>)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    
+    <span class="comment"># Строкове представлення об'єкта</span>
+    <span class="keyword">def</span> <span class="function">__repr__</span>(self):
+        <span class="keyword">return</span> <span class="string">f"&lt;Student({self.first_name} {self.last_name})&gt;"</span>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>Типи даних SQLAlchemy:</h3>
+                <ul>
+                    <li><strong>Integer</strong> - цілі числа</li>
+                    <li><strong>String(length)</strong> - рядки з обмеженням довжини</li>
+                    <li><strong>Text</strong> - текст без обмеження довжини</li>
+                    <li><strong>Boolean</strong> - логічні значення</li>
+                    <li><strong>DateTime</strong> - дата та час</li>
+                    <li><strong>Float</strong> - числа з плаваючою комою</li>
+                </ul>
+            </div>
+
+            <div class="example-container">
+                <h3>Створення таблиць</h3>
+                
+                <div class="code-block">
+<span class="comment"># Створення всіх таблиць</span>
+Base.metadata.create_all(engine)
+
+<span class="comment"># Видалення всіх таблиць (обережно!)</span>
+<span class="comment"># Base.metadata.drop_all(engine)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 5: CRUD операції -->
+        <div class="slide">
+            <h2>🔄 CRUD операції з SQLAlchemy</h2>
+
+            <div class="example-container">
+                <h3>Create - Створення записів</h3>
+                
+                <div class="code-block">
+<span class="comment"># Створення нового студента</span>
+new_student = Student(
+    first_name=<span class="string">"Олександр"</span>,
+    last_name=<span class="string">"Петренко"</span>,
+    email=<span class="string">"alex.petrenko@example.com"</span>,
+    age=<span class="number">20</span>
+)
+
+<span class="comment"># Додавання до сесії</span>
+session.add(new_student)
+
+<span class="comment"># Збереження в БД</span>
+session.commit()
+
+<span class="comment"># Додавання кількох записів</span>
+students = [
+    Student(first_name=<span class="string">"Марія"</span>, last_name=<span class="string">"Іваненко"</span>, email=<span class="string">"maria@example.com"</span>, age=<span class="number">19</span>),
+    Student(first_name=<span class="string">"Дмитро"</span>, last_name=<span class="string">"Коваленко"</span>, email=<span class="string">"dmytro@example.com"</span>, age=<span class="number">21</span>)
+]
+
+session.add_all(students)
+session.commit()
+                </div>
+            </div>
+
+            <div class="example-container">
+                <h3>Read - Читання записів</h3>
+                
+                <div class="code-block">
+<span class="comment"># Отримання всіх студентів</span>
+all_students = session.query(Student).all()
+
+<span class="comment"># Отримання першого студента</span>
+first_student = session.query(Student).first()
+
+<span class="comment"># Пошук за ID</span>
+student = session.query(Student).get(<span class="number">1</span>)
+
+<span class="comment"># Фільтрація</span>
+active_students = session.query(Student).filter(Student.is_active == <span class="keyword">True</span>).all()
+
+<span class="comment"># Пошук за іменем</span>
+alex = session.query(Student).filter(Student.first_name == <span class="string">"Олександр"</span>).first()
+
+<span class="comment"># Складні фільтри</span>
+young_students = session.query(Student).filter(Student.age &lt; <span class="number">21</span>).all()
+                </div>
+            </div>
+
+            <div class="example-container">
+                <h3>Update - Оновлення записів</h3>
+                
+                <div class="code-block">
+<span class="comment"># Оновлення одного запису</span>
+student = session.query(Student).filter(Student.email == <span class="string">"alex.petrenko@example.com"</span>).first()
+student.age = <span class="number">21</span>
+session.commit()
+
+<span class="comment"># Масове оновлення</span>
+session.query(Student).filter(Student.age &lt; <span class="number">18</span>).update({Student.is_active: <span class="keyword">False</span>})
+session.commit()
+                </div>
+            </div>
+
+            <div class="example-container">
+                <h3>Delete - Видалення записів</h3>
+                
+                <div class="code-block">
+<span class="comment"># Видалення одного запису</span>
+student = session.query(Student).filter(Student.id == <span class="number">1</span>).first()
+session.delete(student)
+session.commit()
+
+<span class="comment"># Масове видалення</span>
+session.query(Student).filter(Student.is_active == <span class="keyword">False</span>).delete()
+session.commit()
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 6: Flask-SQLAlchemy -->
+        <div class="slide">
+            <h2>🌐 Flask-SQLAlchemy</h2>
+
+            <div class="highlight-box">
+                <p><strong>Flask-SQLAlchemy</strong> - це розширення для Flask, яке спрощує інтеграцію SQLAlchemy з Flask додатками.</p>
+            </div>
+
+            <div class="example-container">
+                <h3>Установка та налаштування</h3>
+                
+                <div class="code-block">
+<span class="comment"># Установка</span>
+<span class="keyword">pip install</span> <span class="string">Flask-SQLAlchemy</span>
+
+<span class="comment"># Базове налаштування Flask додатку</span>
+<span class="keyword">from</span> <span class="function">flask</span> <span class="keyword">import</span> Flask
+<span class="keyword">from</span> <span class="function">flask_sqlalchemy</span> <span class="keyword">import</span> SQLAlchemy
+
+app = Flask(__name__)
+
+<span class="comment"># Конфігурація бази даних</span>
+app.config[<span class="string">'SQLALCHEMY_DATABASE_URI'</span>] = <span class="string">'sqlite:///students.db'</span>
+app.config[<span class="string">'SQLALCHEMY_TRACK_MODIFICATIONS'</span>] = <span class="keyword">False</span>
+
+<span class="comment"># Ініціалізація SQLAlchemy</span>
+db = SQLAlchemy(app)
+                </div>
+            </div>
+
+            <div class="example-container">
+                <h3>Створення моделі у Flask</h3>
+                
+                <div class="code-block">
+<span class="keyword">class</span> <span class="function">Student</span>(db.Model):
+    __tablename__ = <span class="string">'students'</span>
+    
+    id = db.Column(db.Integer, primary_key=<span class="keyword">True</span>)
+    first_name = db.Column(db.String(<span class="number">50</span>), nullable=<span class="keyword">False</span>)
+    last_name = db.Column(db.String(<span class="number">50</span>), nullable=<span class="keyword">False</span>)
+    email = db.Column(db.String(<span class="number">100</span>), unique=<span class="keyword">True</span>, nullable=<span class="keyword">False</span>)
+    age = db.Column(db.Integer)
+    is_active = db.Column(db.Boolean, default=<span class="keyword">True</span>)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    <span class="keyword">def</span> <span class="function">__repr__</span>(self):
+        <span class="keyword">return</span> <span class="string">f"&lt;Student({self.first_name} {self.last_name})&gt;"</span>
+    
+    <span class="comment"># Метод для серіалізації в словник</span>
+    <span class="keyword">def</span> <span class="function">to_dict</span>(self):
+        <span class="keyword">return</span> {
+            <span class="string">'id'</span>: self.id,
+            <span class="string">'first_name'</span>: self.first_name,
+            <span class="string">'last_name'</span>: self.last_name,
+            <span class="string">'email'</span>: self.email,
+            <span class="string">'age'</span>: self.age,
+            <span class="string">'is_active'</span>: self.is_active
+        }
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 7: Практичний приклад Flask додатку -->
+        <div class="slide">
+            <h2>💻 Практичний приклад Flask додатку</h2>
+
+            <div class="example-container">
+                <h3>Повний Flask додаток з CRUD операціями</h3>
+                
+                <div class="code-block">
+<span class="keyword">from</span> <span class="function">flask</span> <span class="keyword">import</span> Flask, request, jsonify, render_template_string
+<span class="keyword">from</span> <span class="function">flask_sqlalchemy</span> <span class="keyword">import</span> SQLAlchemy
+<span class="keyword">from</span> <span class="function">datetime</span> <span class="keyword">import</span> datetime
+
+app = Flask(__name__)
+app.config[<span class="string">'SQLALCHEMY_DATABASE_URI'</span>] = <span class="string">'sqlite:///students.db'</span>
+app.config[<span class="string">'SQLALCHEMY_TRACK_MODIFICATIONS</span></div></div></div></div></body></html>

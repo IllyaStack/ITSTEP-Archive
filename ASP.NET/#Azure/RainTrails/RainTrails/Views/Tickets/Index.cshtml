@@ -1,0 +1,111 @@
+﻿@model IEnumerable<RainTrails.Models.Ticket>
+
+@{
+    ViewData["Title"] = "Білети";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a class="btn btn-success" asp-action="Create">Створити Нові Білети</a>
+    <a class="btn btn-success" asp-controller="Trains" asp-action="Index">Повернутися Назад</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Number)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Train)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Price)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Description)
+                </td>
+                <td>
+                    №@Html.DisplayFor(modelItem => item.Number) 
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Train!.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Price) €
+                </td>
+                <td>
+                    @if (User.Identity!.IsAuthenticated)
+                    {
+                        <a class="addToCart btn btn-outline-success" asp-area="" asp-controller="CartItems" asp-action="Index">До кошика</a>
+                    }else
+                    {
+                        <a class="addToCartreg btn btn-outline-success" asp-area="Identity" asp-page="/Account/Register">До кошика</a>
+                    }
+                    <a class="btn btn-warning" asp-action="Edit" asp-route-id="@item.Id">Редагувати</a>
+                    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Видалити</a>
+                    <a class="btn btn-success" asp-action="Details" asp-route-id="@item.Id">Детально</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+@section scripts
+                    {
+    <script>
+        $(document).ready(() => {
+            $('.addToCartreg').click((event) => {
+                  alert('Зареєструйтеся для того щоб придбати квиток!');
+            });
+
+            $('.addToCart').click((event) => {
+                console.log('AddButton -> Click');
+                const _ticketId = parseInt($(event.target).parent().find('.ticketId').val());
+                console.log('TicketsId -> ', _ticketId)
+                // ->
+                $.ajax({
+                    type: 'POST',
+                    url: '/CartItems/AddProductToCart',
+                    data: { ticketId: ticketId },
+                    dataType: 'json',
+                    success: function(response){
+                        console.log('AJAX works fine!');
+                        console.log(response);
+                        // ->
+                        $('#count').text(response.count);
+                        $('#total').text(response.total);
+                        alert('Товар був доданий');
+                    }
+                });
+            });
+
+            $.ajax({
+                type: 'POST',
+                url: '/CartItems/GetCartStatInfo',
+                data: {},
+                dataType: 'json',
+                success: function(response){
+                    $('#count').text(response.count);
+                    $('#total').text(response.total);
+                }
+            });
+        });
+    </script>
+}
